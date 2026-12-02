@@ -97,6 +97,23 @@
       </div>
     </div>
   </header>
+  <nav class="boss-hub-nav" aria-label="사장님 계산기 패밀리">
+  <style>
+    .boss-hub-nav{background:#fff;border-bottom:1px solid #e2e8f0;width:100%;}
+    .boss-hub-inner{max-width:1160px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;}
+    .boss-hub-inner::-webkit-scrollbar{display:none;}
+    .boss-hub-tab{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;text-decoration:none;white-space:nowrap;transition:all .15s;}
+    .boss-hub-tab:hover{color:#1b64da;border-color:#bfdbfe;background:#eff6ff;}
+    .boss-hub-tab.is-active{color:#fff;background:#1b64da;border-color:#1b64da;}
+  </style>
+    <div class="boss-hub-inner">
+      <a href="https://bossmargin.kr/" class="boss-hub-tab">순수익</a>
+      <a href="https://alba.bossmargin.kr/" class="boss-hub-tab">알바비</a>
+      <a href="https://loan.bossmargin.kr/" class="boss-hub-tab">대출이자</a>
+      <a href="https://rent.bossmargin.kr/" class="boss-hub-tab is-active" aria-current="page">임대료</a>
+      <a href="https://vat.bossmargin.kr/" class="boss-hub-tab">부가세</a>
+    </div>
+  </nav>
 
   <main id="main-content" class="container page-main">
     <div class="page-head">
