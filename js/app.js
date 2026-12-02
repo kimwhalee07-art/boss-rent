@@ -338,3 +338,93 @@
     initNextCalc();
   }
 })();
+;(function () {
+  function fallbackCopy(text, onDone, onFail) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) onDone();
+      else onFail();
+    } catch (e) {
+      onFail();
+    }
+  }
+  function copyText(text, onDone, onFail) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(onDone, function () {
+        fallbackCopy(text, onDone, onFail);
+      });
+    } else {
+      fallbackCopy(text, onDone, onFail);
+    }
+  }
+  function bindCopyButton(siteName, buildSummary) {
+    var btn = document.getElementById('share-copy-btn');
+    if (!btn || btn.dataset.shareBound === '1') return;
+    btn.dataset.shareBound = '1';
+    var origText = btn.textContent;
+    var origBg = btn.style.background;
+    var origBorder = btn.style.borderColor;
+    var origColor = btn.style.color;
+    var resetTimer = null;
+    btn.addEventListener('click', function () {
+      var summary = buildSummary();
+      copyText(summary, function () {
+        if (resetTimer) clearTimeout(resetTimer);
+        btn.textContent = '복사됨 ✓';
+        btn.style.background = '#ecfdf5';
+        btn.style.borderColor = '#10b981';
+        btn.style.color = '#065f46';
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'share_copy_click', { site: siteName });
+        }
+        resetTimer = setTimeout(function () {
+          btn.textContent = origText;
+          btn.style.background = origBg;
+          btn.style.borderColor = origBorder;
+          btn.style.color = origColor;
+        }, 2000);
+      }, function () {
+        if (resetTimer) clearTimeout(resetTimer);
+        btn.textContent = '복사 실패 — 길게 눌러 복사';
+        resetTimer = setTimeout(function () {
+          btn.textContent = origText;
+        }, 2500);
+      });
+    });
+  }
+
+  function txt(id, fb) {
+    var el = document.getElementById(id);
+    return el && el.textContent ? el.textContent.replace(/\s+/g, ' ').trim() : (fb || '-');
+  }
+  function numVal(id) {
+    var el = document.getElementById(id);
+    var n = el && el.value ? parseFloat(String(el.value).replace(/,/g, '')) : 0;
+    return isNaN(n) ? 0 : n;
+  }
+  function fmtMan(n) {
+    return (Math.round(n * 10) / 10).toLocaleString('ko-KR') + '만 원';
+  }
+  function initShareCopy() {
+    bindCopyButton('boss-rent', function () {
+      var rev = numVal('revenue');
+      var rent = numVal('rent');
+      var mgmt = numVal('mgmt');
+      var totalCost = rent + mgmt;
+      var ratio = txt('r-rent-ratio');
+      var premMonths = txt('r-premium-months');
+      var profit = txt('r-profit');
+      return '[상가 임대료·권리금 계산] 월매출 ' + fmtMan(rev) + ' · 실질 월비용 ' + fmtMan(totalCost) + '(월세 ' + fmtMan(rent) + '+관리비 ' + fmtMan(mgmt) + ') → 임대료율 ' + ratio + ' · 권리금 회수 ' + premMonths + ' · 예상 순수익 ' + profit + ' — 직접 계산해보기 👉 https://rent.bossmargin.kr';
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initShareCopy);
+  else initShareCopy();
+})();
