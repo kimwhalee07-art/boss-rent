@@ -422,7 +422,7 @@
       var ratio = txt('r-rent-ratio');
       var premMonths = txt('r-premium-months');
       var profit = txt('r-profit');
-      return '[상가 임대료·권리금 계산] 월매출 ' + fmtMan(rev) + ' · 실질 월비용 ' + fmtMan(totalCost) + '(월세 ' + fmtMan(rent) + '+관리비 ' + fmtMan(mgmt) + ') → 임대료율 ' + ratio + ' · 권리금 회수 ' + premMonths + ' · 예상 순수익 ' + profit + ' — 직접 계산해보기 👉 https://rent.bossmargin.kr';
+      return '[상가 임대료·권리금 계산] 월매출 ' + fmtMan(rev) + ' · 실질 월비용 ' + fmtMan(totalCost) + '(월세 ' + fmtMan(rent) + '+관리비 ' + fmtMan(mgmt) + ') → 임대료율 ' + ratio + ' · 권리금 회수 ' + premMonths + ' · 예상 순수익 ' + profit + '\n직접 계산해보기 👉 https://rent.bossmargin.kr/?utm_source=share&utm_medium=copy';
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initShareCopy);
