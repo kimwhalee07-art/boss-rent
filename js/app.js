@@ -276,3 +276,65 @@
     initFreeDiagMailto();
   }
 })();
+
+;(function () {
+  function buildNextCalcCards() {
+    var box = document.getElementById('next-calc-cards');
+    if (!box) return;
+    var text = function (id) {
+      var el = document.getElementById(id);
+      return el && el.textContent ? el.textContent.trim() : '';
+    };
+    var indEl = document.getElementById('industry');
+    var industry = indEl && indEl.options && indEl.selectedIndex >= 0 ? indEl.options[indEl.selectedIndex].text : '우리 업종';
+    var rentRatio = parseFloat(text('r-rent-ratio').replace(/[^0-9.]/g, ''));
+    var highRent = !isNaN(rentRatio) && rentRatio >= 12;
+
+    var cards = [
+      {
+        title: '소상공인 대출 이자 계산기',
+        desc: highRent
+          ? industry + ' 임대료율 12% 이상 — 보증금·권리금 대출 이자부터 점검'
+          : '보증금·권리금 자금 대출 시 월 원리금 상환액 계산하기',
+        url: 'https://loan.bossmargin.kr/'
+      },
+      {
+        title: '사장님 진짜 순수익 계산기',
+        desc: industry + ' 월세·배달수수료·인건비·세금 다 뺀 진짜 순수익 확인',
+        url: 'https://bossmargin.kr/'
+      }
+    ];
+    box.innerHTML = '';
+    cards.forEach(function (c) {
+      var a = document.createElement('a');
+      a.href = c.url;
+      a.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC;text-decoration:none;color:#0F172A;min-height:46px;';
+      var left = document.createElement('div');
+      var t = document.createElement('div');
+      t.textContent = c.title;
+      t.style.cssText = 'font-size:14px;font-weight:700;color:#1B64DA;';
+      var d = document.createElement('div');
+      d.textContent = c.desc;
+      d.style.cssText = 'font-size:12px;color:#475569;margin-top:2px;line-height:1.4;word-break:keep-all;';
+      var arr = document.createElement('span');
+      arr.textContent = '→';
+      arr.style.cssText = 'font-size:15px;font-weight:700;color:#1B64DA;flex-shrink:0;';
+      left.appendChild(t);
+      left.appendChild(d);
+      a.appendChild(left);
+      a.appendChild(arr);
+      box.appendChild(a);
+    });
+  }
+  function initNextCalc() {
+    buildNextCalcCards();
+    document.addEventListener('input', function () { setTimeout(buildNextCalcCards, 40); });
+    document.addEventListener('change', function () { setTimeout(buildNextCalcCards, 40); });
+    document.addEventListener('click', function () { setTimeout(buildNextCalcCards, 40); });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initNextCalc);
+  } else {
+    initNextCalc();
+  }
+})();
