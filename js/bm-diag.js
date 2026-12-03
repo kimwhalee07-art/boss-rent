@@ -241,7 +241,8 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
       '네이버에서 안 보여요',
       '리뷰·예약이 안 돼요',
       '배달 수수료가 너무 떼가요',
-      '잘 모르겠어요, 다 봐주세요'
+      '잘 모르겠어요, 다 봐주세요',
+      '기타'
     ];
     return '' +
       '<div class="bm-modal" id="bm-modal" hidden aria-hidden="true">' +
