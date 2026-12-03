@@ -4,16 +4,15 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
   "cta": "임대료·관리비에서 새는 항목만 골라 드립니다",
   "resultSelector": "#r-profit",
   "form": {
-    "action": "https://docs.google.com/forms/d/e/1FAIpQLSfY_Dt8nAMXt2Y-9giROtQhR97m8Em8375p_Av__w35i-aYRw/formResponse",
+    "action": "https://docs.google.com/forms/d/e/1FAIpQLScdqbYSMMpgTB72_ORxS-ekwHLUJt56Q4xSHqQv9nX99jEPqw/formResponse",
     "entries": {
-      "q1": "918440677",
-      "q2": "585263079",
-      "q3": "1559457121",
-      "consent": "1394684716",
-      "partner": "342614387",
-      "source": "136003368",
-      "h": "630260611",
-      "page": "1862564771"
+      "q1": "1292469325",
+      "q2": "358113066",
+      "q3": "1958411084",
+      "consent": "195433137",
+      "partner": "306661317",
+      "channel": "746074015",
+      "page": "1714656608"
     },
     "fbzx": ""
   }
@@ -121,6 +120,25 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
   var SUB2 = '진단은 무료입니다. 전화 영업은 하지 않고, 원하실 때만 세팅을 맡기십니다(15만 원~·작업 확인 후 입금).';
   var BTN = '무료 진단서 받기 (30초) →';
 
+  var CHANNELS = ['네이버 검색', '스레드·인스타', '블로그', '계산기 사이트에서', '소개', '기타'];
+  var autoChannel = '계산기 사이트에서';
+  (function () {
+    var s1 = (params.utm_source || params.from || remembered.utm_source || remembered.from || '').toLowerCase();
+    if (/thread|insta|ig/.test(s1)) autoChannel = '스레드·인스타';
+    else if (/blog|naver_blog/.test(s1)) autoChannel = '블로그';
+    else if (/naver/.test(s1)) autoChannel = '네이버 검색';
+    else if (/refer|friend|intro/.test(s1)) autoChannel = '소개';
+  })();
+
+  var SITE_LABEL = {
+    'boss-margin': '순수익 계산기',
+    'alba': '알바 실부담금 계산기',
+    'loan': '대출이자 계산기',
+    'rent': '임대료·권리금 계산기',
+    'vat': '부가세 계산기',
+    'diagnosis': '진단서 안내 페이지'
+  };
+
   /* ==== 스타일 ==== */
   var CSS = [
     '.bm-diag-card{background:linear-gradient(180deg,#f7faff 0%,#eef4ff 100%);border:1px solid #cfdcf3;border-radius:14px;padding:16px 16px 14px;margin:12px 0 0;text-align:left;word-break:keep-all;}',
@@ -161,6 +179,11 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
     '.bm-opt{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border:1px solid #dbe3ef;border-radius:10px;font-size:13px;line-height:1.45;color:#1e293b;cursor:pointer;background:#fbfcfe;}',
     '.bm-opt input{margin:2px 0 0;flex:none;width:16px;height:16px;accent-color:#1b64da;}',
     '.bm-opt.is-checked{border-color:#1b64da;background:#f2f7ff;}',
+    '.bm-chips{display:flex;flex-wrap:wrap;gap:6px;}',
+    '.bm-chip{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border:1px solid #dbe3ef;border-radius:999px;background:#fbfcfe;font-size:12.5px;color:#1e293b;cursor:pointer;line-height:1.2;}',
+    '.bm-chip input{display:none;}',
+    '.bm-chip.is-picked{border-color:#1b64da;background:#eaf2ff;color:#1552b8;font-weight:700;}',
+    '.bm-opt-tag{font-weight:500;color:#94a3b8;font-size:11px;margin-left:4px;}',
     '.bm-hint{margin:6px 0 0;font-size:11.5px;color:#64748b;line-height:1.5;}',
     '.bm-check{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;line-height:1.55;color:#475569;cursor:pointer;}',
     '.bm-check input{margin:2px 0 0;flex:none;width:16px;height:16px;accent-color:#1b64da;}',
@@ -239,6 +262,15 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
       '          <div class="bm-opts" role="radiogroup" aria-label="가장 답답한 것">' +
       opts.map(function (o, i) {
         return '<label class="bm-opt"><input type="radio" name="q2" value="' + o + '"> <span>' + o + '</span></label>';
+      }).join('') +
+      '          </div>' +
+      '        </div>' +
+      '        <div class="bm-field">' +
+      '          <span class="bm-label">어디서 보고 오셨어요?<span class="bm-opt-tag">(선택)</span></span>' +
+      '          <div class="bm-chips" role="radiogroup" aria-label="유입 경로">' +
+      CHANNELS.map(function (c, i) {
+        var on = (autoChannel === c) ? ' is-picked' : '';
+        return '<label class="bm-chip' + on + '"><input type="radio" name="channel" value="' + c + '"' + (autoChannel === c ? ' checked' : '') + '> <span>' + c + '</span></label>';
       }).join('') +
       '          </div>' +
       '        </div>' +
@@ -329,9 +361,10 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
     if (entries.q3) body.append('entry.' + entries.q3, q3);
     if (entries.consent) body.append('entry.' + entries.consent, '동의함');
     if (partner && entries.partner) body.append('entry.' + entries.partner, '동의함');
-    if (entries.source) body.append('entry.' + entries.source, source + (utmSource ? ' / ' + utmSource : ''));
-    if (entries.page) body.append('entry.' + entries.page, CFG.site);
-    if (entries.h) body.append('entry.' + entries.h, headlineVariant);
+    var chEl = formEl.querySelector('[name=channel]:checked');
+    var channel = chEl ? chEl.value : '계산기 사이트에서';
+    if (entries.channel) body.append('entry.' + entries.channel, channel);
+    if (entries.page) body.append('entry.' + entries.page, SITE_LABEL[CFG.site] || CFG.site);
     body.append('fvv', '1');
     body.append('pageHistory', '0');
     if (FORM.fbzx) body.append('fbzx', FORM.fbzx);
@@ -506,6 +539,12 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
     });
     document.addEventListener('change', function (ev) {
       var t = ev.target;
+      if (t && t.name === 'channel') {
+        $$('.bm-chip').forEach(function (c) {
+          var inp = c.querySelector('input');
+          c.classList.toggle('is-picked', !!(inp && inp.checked));
+        });
+      }
       if (t && t.name === 'q2') {
         $$('.bm-opt').forEach(function (o) {
           var inp = o.querySelector('input');
