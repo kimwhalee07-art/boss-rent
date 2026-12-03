@@ -230,52 +230,6 @@
   update();
 })();
 
-;(function () {
-  function initFreeDiagMailto() {
-    var btn = document.getElementById('free-diag-cta-btn');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      var text = function (id, fb) {
-        var el = document.getElementById(id);
-        return el && el.textContent ? el.textContent.trim() : (fb || '-');
-      };
-      var val = function (id, fb) {
-        var el = document.getElementById(id);
-        return el && el.value ? el.value : (fb || '-');
-      };
-      var indEl = document.getElementById('industry');
-      var industry = indEl && indEl.options && indEl.selectedIndex >= 0 ? indEl.options[indEl.selectedIndex].text : '자영업';
-      var premiumMonths = text('r-premium-months');
-      var rentRatio = text('r-rent-ratio');
-      var profit = text('r-profit');
-      var investMonths = text('r-invest-months');
-      var revenue = val('revenue', '');
-      var rent = val('rent', '');
-      var addr = ['monolith.ops.kr', 'gmail.com'].join('@');
-      var subject = '[무료 진단 요청] ' + industry + ' 상가 · 임대료율 ' + rentRatio + ' (권리금 회수 ' + premiumMonths + ')';
-      var body = [
-        '안녕하세요, 상가 임대료·권리금 계산기(rent.bossmargin.kr)에서 내 업종 맞춤 무료 진단을 신청합니다.',
-        '',
-        '■ 방금 계산한 상가 조건',
-        '- 업종: ' + industry,
-        '- 월 예상 매출 / 월 임대료: ' + (revenue ? revenue + '만 원' : '-') + ' / ' + (rent ? rent + '만 원' : '-'),
-        '- 적정 임대료율: ' + rentRatio,
-        '- 예상 월 순수익: ' + profit,
-        '- 권리금 회수기간: ' + premiumMonths,
-        '- 총 투자 회수기간: ' + investMonths,
-        '',
-        '■ 추가로 점검받고 싶은 고민(자유 작성):',
-        ''
-      ].join('\n');
-      window.location.href = 'mailto:' + addr + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    });
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initFreeDiagMailto);
-  } else {
-    initFreeDiagMailto();
-  }
-})();
 
 ;(function () {
   function buildNextCalcCards() {
