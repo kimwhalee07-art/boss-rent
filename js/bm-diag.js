@@ -4,17 +4,7 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
   "cta": "월세·권리금 감당할 매출을 더 지키려면, 새는 돈 3가지부터 점검하세요",
   "resultSelector": "#r-profit",
   "form": {
-    "action": "https://docs.google.com/forms/d/e/1FAIpQLScdqbYSMMpgTB72_ORxS-ekwHLUJt56Q4xSHqQv9nX99jEPqw/formResponse",
-    "entries": {
-      "q1": "1292469325",
-      "q2": "358113066",
-      "q3": "1958411084",
-      "consent": "195433137",
-      "partner": "306661317",
-      "channel": "746074015",
-      "page": "1714656608"
-    },
-    "fbzx": ""
+    "endpoint": "https://form.bossmargin.kr/api/diagnosis"
   }
 };
 /**
@@ -22,7 +12,7 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
  * - 1차 CTA 카드(결과 아래 상시 노출)
  * - 모바일 하단 슬라이드업 바(결과 렌더 후 3초 또는 결과 60% 노출 시 1회, 닫으면 7일)
  * - 데스크톱 우측 sticky 카드(스크롤 50%부터, 여유 폭 있을 때)
- * - 3문항 모달 + 필수/선택 동의 + Google Forms formResponse 제출
+ * - 3문항 모달 + 필수/선택 동의 + 자체 접수 API(form.bossmargin.kr) 제출
  * - 이벤트 훅: view_calc_result / diag_open / diag_submit / diag_step2 / kakao_click
  *
  * 각 사이트에서 이 파일 위쪽 BM_DIAG_CONFIG만 바꿔 쓴다.
@@ -111,8 +101,8 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
 
   /* ==== 헤드라인 / 카피 ==== */
   var HEAD = {
-    a: "사장님 가게, 24시간 안에 '새는 돈 3가지' 뽑아드립니다",
-    b: '직접 고칠 2가지, 24시간 내 알려드립니다'
+    a: "사장님 가게, 영업일 1~2일 안에 '새는 돈 3가지' 정리해 드립니다",
+    b: '직접 고칠 2가지, 영업일 1~2일 내 알려드립니다'
   };
   var HEADLINE = HEAD[headlineVariant];
 
@@ -199,7 +189,8 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
     '.bm-done ul{margin:0 0 14px;padding-left:18px;font-size:13px;line-height:1.7;color:#334155;}',
     '.bm-done .bm-link{font-size:13px;color:#1b64da;font-weight:700;text-decoration:underline;}',
     '@media (min-width:640px){.bm-modal{align-items:center;padding:20px;}.bm-modal-dialog{border-radius:16px;}}',
-    '@media (max-width:899px){.bm-side{display:none !important;}}'
+    '@media (max-width:899px){.bm-side{display:none !important;}}',
+    '.bm-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;}'
   ].join('\n');
 
   function injectStyle() {
@@ -213,7 +204,7 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
   /* ==== 카드 ==== */
   function cardHTML() {
     return '' +
-      '<p class="bm-eyebrow">무료 진단 · 24시간</p>' +
+      '<p class="bm-eyebrow">무료 진단 · 비대면</p>' +
       '<p class="bm-h">' + HEADLINE + '</p>' +
       '<p class="bm-sub">' + SUB1 + '</p>' +
       '<p class="bm-cta-line">' + CFG.cta + '</p>' +
@@ -256,6 +247,7 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
       '      <h2 id="bm-modal-title">' + HEADLINE + '</h2>' +
       '      <p class="bm-sub">' + SUB1 + '</p>' +
       '      <form id="bm-form" novalidate>' +
+      '        <input type="text" name="botcheck" class="bm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '        <div class="bm-field">' +
       '          <label for="bm-q1">가게 이름과 동네를 알려주세요<span class="bm-req">*</span></label>' +
       '          <input class="bm-input" type="text" id="bm-q1" name="q1" placeholder="예) 불당흑염소 / 천안 불당동" autocomplete="off" required>' +
@@ -301,7 +293,7 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
       '      <p class="bm-eyebrow">접수 완료</p>' +
       '      <h2>신청이 접수되었습니다</h2>' +
       '      <ul>' +
-      '        <li>24시간 안에 <strong>문자·카톡으로 A4 진단서(PDF)</strong>를 보내드립니다.</li>' +
+      '        <li>영업일 기준 1~2일 안에 <strong>문자·카톡으로 A4 진단서(PDF)</strong>를 보내드립니다.</li>' +
       '        <li>전화 영업은 하지 않습니다. 보시고 필요하실 때만 답장 주세요.</li>' +
       '        <li>급하시면 <strong>monolith.ops.kr@gmail.com</strong> 으로 가게 이름만 보내주세요.</li>' +
       '      </ul>' +
@@ -357,20 +349,22 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
     var q2val = q2El.value;
     if (q2val === '잘 모르겠어요, 다 봐주세요') q2val = '잘 모르겠어요 다 봐주세요';
 
-    var entries = FORM.entries || {};
-    var body = new URLSearchParams();
-    if (entries.q1) body.append('entry.' + entries.q1, q1);
-    if (entries.q2) body.append('entry.' + entries.q2, q2val);
-    if (entries.q3) body.append('entry.' + entries.q3, q3);
-    if (entries.consent) body.append('entry.' + entries.consent, '동의함');
-    if (partner && entries.partner) body.append('entry.' + entries.partner, '동의함');
     var chEl = formEl.querySelector('[name=channel]:checked');
-    var channel = chEl ? chEl.value : '계산기 사이트에서';
-    if (entries.channel) body.append('entry.' + entries.channel, channel);
-    if (entries.page) body.append('entry.' + entries.page, SITE_LABEL[CFG.site] || CFG.site);
-    body.append('fvv', '1');
-    body.append('pageHistory', '0');
-    if (FORM.fbzx) body.append('fbzx', FORM.fbzx);
+    var hpEl = formEl.querySelector('[name=botcheck]');
+    var payload = {
+      store: q1,
+      concern: q2val,
+      contact: q3,
+      consent: consent ? '동의함' : '',
+      partner: partner ? '동의함' : '',
+      channel: chEl ? chEl.value : '계산기 사이트에서',
+      page: SITE_LABEL[CFG.site] || CFG.site,
+      source: source,
+      utm_source: utmSource,
+      page_url: window.location.href,
+      referrer: document.referrer || '',
+      botcheck: hpEl ? hpEl.value : ''
+    };
 
     var btn = formEl.querySelector('button[type=submit]');
     if (btn) { btn.disabled = true; btn.textContent = '보내는 중…'; }
@@ -389,27 +383,26 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
       if (modal) modal.querySelector('.bm-modal-dialog').scrollTop = 0;
     };
 
-    if (!FORM.action) {
+    if (!FORM.endpoint) {
       setErr('지금 접수 연결을 준비 중입니다. monolith.ops.kr@gmail.com 으로 가게 이름과 연락처만 보내주세요.');
       if (btn) { btn.disabled = false; btn.textContent = BTN; }
       return;
     }
 
     try {
-      var req = fetch(FORM.action, {
+      fetch(FORM.endpoint, {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-        body: body.toString()
+        mode: 'cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (!res.ok) throw new Error('http_' + res.status);
+        return res.json();
+      }).then(function (out) {
+        done(!!(out && out.ok));
+      }).catch(function () {
+        done(false);
       });
-      if (req && typeof req.then === 'function') {
-        req.then(function () { setTimeout(function () { done(true); }, 350); })
-           .catch(function () { done(false); });
-      } else {
-        setTimeout(function () { done(true); }, 500);
-      }
-      // no-cors 응답은 내용을 볼 수 없으므로, 네트워크 오류가 아니면 접수로 안내한다.
-      setTimeout(function () { if (!$('#bm-done') || $('#bm-done').hidden) done(true); }, 4000);
     } catch (e) {
       done(false);
     }
@@ -450,7 +443,7 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
     el.className = 'bm-bar';
     el.id = 'bm-bar';
     el.hidden = true;
-    el.innerHTML = '<div class="bm-bar-txt"><strong>' + (headlineVariant === 'b' ? '고칠 점 2가지, 24시간 내' : "새는 돈 3가지, 24시간 내") + '</strong><span>A4 한 장으로 정리해 드립니다 (무료)</span></div>' +
+    el.innerHTML = '<div class="bm-bar-txt"><strong>' + (headlineVariant === 'b' ? '고칠 점 2가지, 1~2영업일 내' : "새는 돈 3가지, 1~2영업일 내") + '</strong><span>A4 한 장으로 정리해 드립니다 (무료)</span></div>' +
       '<button type="button" class="bm-btn bm-btn-sm" data-bm-open>30초 진단</button>' +
       '<button type="button" class="bm-bar-x" aria-label="닫기">×</button>';
     document.body.appendChild(el);
