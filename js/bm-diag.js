@@ -106,7 +106,7 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
   };
   var HEADLINE = HEAD[headlineVariant];
 
-  var SUB1 = '계산기 숫자만 보고 끝내지 마세요. 남겨주신 업종·매출·고민에 맞춰 새는 돈 3가지를 1페이지 리포트로 정리해 드립니다.';
+  var SUB1 = '계산기 숫자만 보고 끝내지 마세요. 같은 매출이라도 어디서 새는지에 따라 통장에 남는 돈이 달라집니다.';
   var SUB2 = '진단은 무료입니다. 전화·방문 영업은 하지 않고, 문자·이메일로만 보내드립니다.';
   var BTN = '무료 진단서 받기 (30초) →';
 
