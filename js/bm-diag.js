@@ -12,7 +12,7 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
  * - 1차 CTA 카드(결과 아래 상시 노출)
  * - 모바일 하단 슬라이드업 바(결과 렌더 후 3초 또는 결과 60% 노출 시 1회, 닫으면 7일)
  * - 데스크톱 우측 sticky 카드(스크롤 50%부터, 여유 폭 있을 때)
- * - 3문항 모달 + 필수/선택 동의 + 자체 접수 API(form.bossmargin.kr) 제출
+ * - 3문항 모달 + 필수 동의 + 자체 접수 API(form.bossmargin.kr) 제출
  * - 이벤트 훅: view_calc_result / diag_open / diag_submit / diag_step2 / kakao_click
  *
  * 각 사이트에서 이 파일 위쪽 BM_DIAG_CONFIG만 바꿔 쓴다.
@@ -107,7 +107,7 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
   var HEADLINE = HEAD[headlineVariant];
 
   var SUB1 = '계산기 숫자만 보고 끝내지 마세요. 남겨주신 업종·매출·고민에 맞춰 새는 돈 3가지를 1페이지 리포트로 정리해 드립니다.';
-  var SUB2 = '진단은 무료입니다. 전화·방문 영업은 하지 않고, 문자·카톡·이메일로만 보내드립니다.';
+  var SUB2 = '진단은 무료입니다. 전화·방문 영업은 하지 않고, 문자·이메일로만 보내드립니다.';
   var BTN = '무료 진단서 받기 (30초) →';
 
   var CHANNELS = ['네이버 검색', '스레드·인스타', '블로그', '계산기 사이트에서', '소개', '기타'];
@@ -271,19 +271,17 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
       '        </div>' +
       '        <div class="bm-field">' +
       '          <label for="bm-q3">진단서 받으실 연락처<span class="bm-req">*</span></label>' +
-      '          <input class="bm-input" type="tel" id="bm-q3" name="q3" placeholder="010-0000-0000 또는 카톡 ID" inputmode="tel" autocomplete="off" required>' +
-      '          <p class="bm-hint">문자·카톡으로만 보내드립니다. 전화 영업은 하지 않습니다.</p>' +
+      '          <input class="bm-input" type="text" id="bm-q3" name="q3" placeholder="010-0000-0000 또는 이메일" autocomplete="off" required>' +
+      '          <p class="bm-hint">문자·이메일로만 보내드립니다. 전화 영업은 하지 않습니다.</p>' +
       '        </div>' +
       '        <div class="bm-consent-box">' +
       '          <label class="bm-check"><input type="checkbox" name="consent" value="동의함" required>' +
       '            <span><strong>[필수] 진단서 발송을 위한 개인정보 수집·이용 동의</strong><br>' +
-      '            ① 수집 항목: 가게명·지역, 연락처(휴대폰 또는 카카오톡 ID), 선택 응답<br>' +
+      '            ① 수집 항목: 가게명·지역, 연락처(휴대폰 또는 이메일), 선택 응답<br>' +
       '            ② 이용 목적: 무료 진단서 작성·발송, 1회 안내 연락<br>' +
       '            ③ 보유 기간: 발송 후 6개월(요청 시 즉시 파기)<br>' +
       '            ④ 동의를 거부할 수 있으며, 거부 시 진단서 발송이 제한됩니다.</span></label>' +
       '        </div>' +
-      '        <label class="bm-check" style="margin-bottom:12px;"><input type="checkbox" name="partner" value="동의함">' +
-      '          <span><strong>[선택] 제휴 연결 동의</strong> — 인터넷·CCTV·POS 견적이 필요하다고 하실 경우, 연락처를 제휴 대리점에 전달하는 데 동의합니다. (미동의 시에도 진단서는 동일하게 발송됩니다)</span></label>' +
       '        <button type="submit" class="bm-btn">' + BTN + '</button>' +
       '        <p class="bm-err" id="bm-err" role="alert"></p>' +
       '        <p class="bm-fine">제출 시 위 개인정보 수집·이용에 동의한 것으로 봅니다. 진단은 무료이며 결제는 없습니다.</p>' +
@@ -293,7 +291,7 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
       '      <p class="bm-eyebrow">접수 완료</p>' +
       '      <h2>신청이 접수되었습니다</h2>' +
       '      <ul>' +
-      '        <li>영업일 기준 1~2일 안에 <strong>문자·카톡으로 A4 진단서(PDF)</strong>를 보내드립니다.</li>' +
+      '        <li>영업일 기준 1~2일 안에 <strong>문자·이메일로 1페이지 진단서(PDF)</strong>를 보내드립니다.</li>' +
       '        <li>전화 영업은 하지 않습니다. 보시고 필요하실 때만 답장 주세요.</li>' +
       '        <li>급하시면 <strong>monolith.ops.kr@gmail.com</strong> 으로 가게 이름만 보내주세요.</li>' +
       '      </ul>' +
@@ -339,7 +337,6 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
     var q2El = formEl.querySelector('[name=q2]:checked');
     var q3 = (formEl.querySelector('[name=q3]').value || '').trim();
     var consent = formEl.querySelector('[name=consent]').checked;
-    var partner = formEl.querySelector('[name=partner]').checked;
 
     if (!q1) { setErr('가게 이름과 동네를 적어주세요.'); formEl.querySelector('[name=q1]').focus(); return; }
     if (!q2El) { setErr('가장 답답한 것 하나를 골라주세요.'); return; }
@@ -356,7 +353,6 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
       concern: q2val,
       contact: q3,
       consent: consent ? '동의함' : '',
-      partner: partner ? '동의함' : '',
       channel: chEl ? chEl.value : '계산기 사이트에서',
       page: SITE_LABEL[CFG.site] || CFG.site,
       source: source,
