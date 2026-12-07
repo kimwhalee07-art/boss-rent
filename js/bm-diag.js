@@ -207,7 +207,6 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
       '<p class="bm-eyebrow">무료 진단 · 비대면</p>' +
       '<p class="bm-h">' + HEADLINE + '</p>' +
       '<p class="bm-sub">' + SUB1 + '</p>' +
-      '<p class="bm-cta-line">' + CFG.cta + '</p>' +
       '<button type="button" class="bm-btn" data-bm-open>' + BTN + '</button>' +
       '<p class="bm-sub2">' + SUB2 + '</p>';
   }
@@ -456,7 +455,7 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
     el.setAttribute('role', 'complementary');
     el.innerHTML = '<button type="button" class="bm-side-x" aria-label="닫기">×</button>' +
       '<p class="bm-h">' + HEADLINE + '</p>' +
-      '<p class="bm-sub">' + CFG.cta + '</p>' +
+      '<p class="bm-sub">' + SUB2 + '</p>' +
       '<button type="button" class="bm-btn" data-bm-open>무료 진단서 받기 (30초) →</button>';
     document.body.appendChild(el);
     el.querySelector('.bm-side-x').addEventListener('click', function () {
