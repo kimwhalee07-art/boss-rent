@@ -326,7 +326,35 @@
             <p><strong>손익분기 매출</strong></p>
             <p id="bep-line">—</p>
           </div>
-          <p class="calc-basis"><strong>계산 기준</strong> 2026년 12월 · 월 순수익 = 매출×(1−원가율) − (월세+관리비+인건비+기타 고정비), 권리금 회수기간 = 권리금 ÷ 월 순수익으로 계산합니다. 적정 임대료율은 업종별 실무 범위(음식점 8~12%, 카페·서비스 10~15%, 소매 5~10%)로 판정하고, 임대료 상승률은 입력값을 연 복리로 적용합니다. 부가세·취득세·중개보수는 포함하지 않습니다.</p>
+          <p class="calc-basis"><strong>계산 기준</strong> 2027년 기준 · 월 순수익 = 매출×(1−원가율) − (월세+관리비+인건비+기타 고정비), 권리금 회수기간 = 권리금 ÷ 월 순수익으로 계산합니다. 적정 임대료율은 업종별 실무 범위(음식점 8~12%, 카페·서비스 10~15%, 소매 5~10%)로 판정하고, 임대료 상승률은 입력값을 연 복리로 적용합니다. 부가세·취득세·중개보수는 포함하지 않습니다.</p>
+
+          <div class="prepay-card" id="rent-unit-monthly-card" style="margin-top:12px;background:#fff;border:1px solid #e2e8f0;color:#0f172a;">
+            <p style="margin:0 0 8px;"><strong>건당 → 월간 손익 연결 표</strong></p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+              <label style="font-size:12px;color:#475569;font-weight:700;">객단가 (원)
+                <input type="number" id="rent-unit-price" value="20000" min="100" step="1000" inputmode="numeric" style="width:100%;margin-top:4px;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:13px;font-weight:700;">
+              </label>
+              <label style="font-size:12px;color:#475569;font-weight:700;">월 건수 (건)
+                <input type="number" id="rent-unit-count" value="500" min="1" step="10" inputmode="numeric" style="width:100%;margin-top:4px;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:13px;font-weight:700;">
+              </label>
+            </div>
+            <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+              <tbody>
+                <tr style="border-bottom:1px solid #f1f5f9;">
+                  <td style="padding:5px 0;color:#64748b;">월 합계 매출 (객단가×건수)</td>
+                  <td id="rent-unit-monthly-rev" style="padding:5px 0;text-align:right;font-weight:700;">-</td>
+                </tr>
+                <tr style="border-bottom:1px solid #f1f5f9;">
+                  <td style="padding:5px 0;color:#64748b;">월 예상 순이익 (고정비·원가율 반영)</td>
+                  <td id="rent-unit-monthly-profit" style="padding:5px 0;text-align:right;font-weight:700;">-</td>
+                </tr>
+                <tr>
+                  <td style="padding:5px 0;color:#64748b;">손익분기 건수 (손익분기 매출÷객단가)</td>
+                  <td id="rent-unit-bep-count" style="padding:5px 0;text-align:right;font-weight:800;color:#1b64da;">-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           <div id="next-calc-box" class="next-calc-box" aria-label="이어서 계산하기" style="margin-top:14px;">
             <p style="margin:0 0 8px;font-size:12px;font-weight:700;color:#475569;letter-spacing:.02em;">이어서 계산하기</p>

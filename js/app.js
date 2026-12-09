@@ -177,8 +177,34 @@
     renderVerdict(res);
     renderRisk(res);
     renderBep(res);
+    renderUnitToMonthly(res);
     renderScenario(res);
     saveState();
+  }
+
+  function renderUnitToMonthly(res) {
+    var priceEl = $('rent-unit-price');
+    var countEl = $('rent-unit-count');
+    var revEl = $('rent-unit-monthly-rev');
+    var profitEl = $('rent-unit-monthly-profit');
+    var bepEl = $('rent-unit-bep-count');
+    if (!priceEl || !countEl || !revEl || !profitEl || !bepEl) return;
+    var unitPrice = Math.max(0, Number(priceEl.value) || 0);
+    var count = Math.max(0, Number(countEl.value) || 0);
+    var st = readState();
+    var marginRate = Math.max(0, 1 - (st.cogsRate || 0) / 100);
+    var fixedCost = res.bepRevenue != null && marginRate > 0 ? Math.round(res.bepRevenue * marginRate) : 0;
+    var monthlyRev = unitPrice * count;
+    var monthlyProfit = Math.round(monthlyRev * marginRate - fixedCost);
+    revEl.textContent = calc.formatNumber(monthlyRev) + '원';
+    profitEl.textContent = calc.formatNumber(monthlyProfit) + '원';
+    profitEl.style.color = monthlyProfit >= 0 ? '#059669' : '#dc2626';
+    if (res.bepRevenue != null && res.bepRevenue > 0 && unitPrice > 0) {
+      var bepCount = Math.ceil(res.bepRevenue / unitPrice);
+      bepEl.textContent = calc.formatNumber(bepCount) + '건 (일 ' + calc.formatNumber(Math.ceil(bepCount / 30)) + '건)';
+    } else {
+      bepEl.textContent = '산출 불가';
+    }
   }
 
   function bindChips() {
@@ -201,6 +227,10 @@
       els.revenue, els.cogs, els.labor, els.other, els.industry].forEach(function (el) {
       el.addEventListener('input', update);
       el.addEventListener('change', update);
+    });
+    ['rent-unit-price', 'rent-unit-count'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener('input', update);
     });
 
     els.toggleTable.addEventListener('click', function () {
