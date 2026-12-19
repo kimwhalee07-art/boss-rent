@@ -3,36 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>권리금 회수·임대료 계산기 — 상가 월세·임대료율 | 보스마진</title>
-  <meta name="description" content="상가 보증금·월세·권리금과 예상 매출을 넣으면 권리금 회수기간(18개월 기준)과 권리금 회수 주의사항, 업종별 적정 임대료율, 손익분기 매출을 계산하는 보스마진 계산기입니다.">
-  <meta name="keywords" content="권리금 회수·임대료 계산기, 권리금 회수 주의사항, 보스마진, 상가 임대료 계산기, 권리금 회수기간, 적정 임대료율, 보증금 월세 계산, 권리금 18개월 법칙">
+  <title>임대료·손익 진단기 — 상가 월세·권리금 회수·손익분기 | 보스마진</title>
+  <meta name="description" content="상가 보증금·월세·권리금과 예상 매출을 넣으면 권리금 회수기간(18개월 기준)과 권리금 회수 주의사항, 업종별 적정 임대료율, 손익분기 매출을 바로 진단하는 보스마진 무료 경영·수익 진단기입니다.">
+  <meta name="keywords" content="임대료·손익 진단기, 상가 임대료 계산기, 권리금 회수기간, 적정 임대료율, 상가 손익분기 매출, 권리금 계산기, 무료 경영 진단, 보스마진">
   <meta name="robots" content="index, follow">
   <meta name="naver-site-verification" content="4ce290415131c04b83fb03b4c8f27b4847d28f54" />
+  <meta name="naver-site-verification" content="dedcc4b15e28fd071e8a32238bf6944d6f89c81e" />
   <link rel="canonical" href="https://rent.bossmargin.kr/">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="권리금 회수·임대료 계산기 — 상가 월세·적정 임대료율 | 보스마진">
-  <meta property="og:description" content="보증금·월세·권리금과 매출만 넣으면 권리금 회수기간과 업종별 적정 임대료율, 손익분기 매출까지 계산합니다.">
+  <meta property="og:site_name" content="보스마진 무료 경영·수익 진단기">
+  <meta property="og:title" content="임대료·손익 진단기 — 상가 월세·권리금 회수·손익분기 | 보스마진">
+  <meta property="og:description" content="보증금·월세·권리금과 예상 매출만 넣으면 권리금 회수기간과 업종별 적정 임대료율, 손익분기 매출이 바로 나옵니다.">
   <meta property="og:url" content="https://rent.bossmargin.kr/">
   <meta property="og:image" content="https://rent.bossmargin.kr/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="상가 임대료·권리금 계산기 OG 썸네일 — 권리금 4,500만 원, 18개월 회수">
+  <meta property="og:image:alt" content="임대료·손익 진단기 OG 썸네일 — 권리금 3,000만 원, 5.7개월 회수">
   <meta property="og:image:type" content="image/png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="임대료·손익 진단기 — 상가 월세·권리금 회수·손익분기 | 보스마진">
+  <meta name="twitter:description" content="보증금·월세·권리금과 예상 매출만 넣으면 권리금 회수기간과 업종별 적정 임대료율, 손익분기 매출이 바로 나옵니다.">
   <meta name="twitter:image" content="https://rent.bossmargin.kr/og-image.png">
   <meta property="og:locale" content="ko_KR">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B64DA'/%3E%3Cpath d='M18 42V22h6l8 12 8-12h6v20h-6V31l-8 11-8-11v11h-6z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2316382C'/%3E%3Cpath fill='%23F8F7F4' d='M14 26V14h12v4h-8v8zm36-12v12h-4v-8h-8v-4zM50 38v12H38v-4h8v-8zM26 50H14V38h4v8h8z'/%3E%3Crect x='22' y='22' width='20' height='20' fill='%23F8F7F4'/%3E%3Crect x='28' y='28' width='8' height='8' fill='%2316382C'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css">
-  <link rel="stylesheet" href="css/style.css?v=20261205">
-  <link rel="stylesheet" href="css/doc.css">
-
-  <meta name="naver-site-verification" content="dedcc4b15e28fd071e8a32238bf6944d6f89c81e" />
+  <link rel="stylesheet" href="css/v2.css?v=20261219">
 
   <script type="application/ld+json">
-  {
+{
     "@context": "https://schema.org",
     "@graph": [
       {
@@ -109,486 +110,558 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7282079967660749" crossorigin="anonymous"></script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">본문 바로가기</a>
+  <a class="skip-link" href="#main-content">본문 바로가기</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">₩</div>
-        <div>
-          <h1 class="brand-title">상가 임대료·권리금 계산기</h1>
-          <p class="brand-subtitle">권리금 회수기간 · 적정 임대료율 · 투자 회수</p>
-        </div>
-      </div>
-      <div class="header-actions">
-        <a class="header-link-pill" href="https://bossmargin.kr/">순수익 계산기 ↗</a>
-        <a class="header-link-pill" href="https://alba.bossmargin.kr/">알바 인건비 ↗</a>
-        <a class="header-link-pill" href="https://loan.bossmargin.kr/">대출 이자 ↗</a>
-      </div>
+  <!-- ================= HEADER ================= -->
+  <header class="site-head">
+    <div class="container head-in">
+      <a class="logo" href="https://bossmargin.kr/" aria-label="보스마진 홈">
+        <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+          <path d="M2 11V2h9M25 2h9v9M34 25v9h-9M11 34H2v-9" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path fill-rule="evenodd" d="M12 12h12v12H12V12zm4 4v4h4v-4h-4z" fill="currentColor"/>
+        </svg>
+        <span class="logo-text">
+          <strong>보스마진</strong>
+          <small>무료 경영·수익 진단기</small>
+        </span>
+      </a>
+      <span class="head-basis">2027년 기준</span>
+      <a class="btn btn-primary btn-sm head-cta" href="https://bossmargin.kr/#request">무료 플레이스 진단 <span aria-hidden="true">→</span></a>
     </div>
+    <nav class="hub-bar" aria-label="보스마진 목차">
+      <div class="container hub-in">
+      <a class="hub-link" href="https://bossmargin.kr/" aria-label="플레이스 관리(홈)"><span class="hub-no">00</span>플레이스 관리<span class="hub-sub">홈</span></a>
+      <a class="hub-link" href="https://alba.bossmargin.kr/"><span class="hub-no">02</span>알바 인건비 진단</a>
+      <a class="hub-link" href="https://loan.bossmargin.kr/"><span class="hub-no">03</span>대출 이자 진단</a>
+      <a class="hub-link is-active" href="https://rent.bossmargin.kr/" aria-current="page"><span class="hub-no">04</span>임대료·손익 진단</a>
+      <a class="hub-link" href="https://vat.bossmargin.kr/"><span class="hub-no">05</span>부가세 진단</a>
+      </div>
+    </nav>
   </header>
-  <nav class="boss-hub-nav" aria-label="사장님 계산기 패밀리">
-  <style>
-    .boss-hub-nav{background:#fff;border-bottom:1px solid #e2e8f0;width:100%;}
-    .boss-hub-inner{max-width:1160px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;}
-    .boss-hub-inner::-webkit-scrollbar{display:none;}
-    .boss-hub-tab{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;text-decoration:none;white-space:nowrap;transition:all .15s;}
-    .boss-hub-tab:hover{color:#1b64da;border-color:#bfdbfe;background:#eff6ff;}
-    .boss-hub-tab.is-active{color:#fff;background:#1b64da;border-color:#1b64da;}
-  </style>
-    <div class="boss-hub-inner">
-      <a href="https://bossmargin.kr/" class="boss-hub-tab">순수익</a>
-      <a href="https://alba.bossmargin.kr/" class="boss-hub-tab">알바비</a>
-      <a href="https://loan.bossmargin.kr/" class="boss-hub-tab">대출이자</a>
-      <a href="https://rent.bossmargin.kr/" class="boss-hub-tab is-active" aria-current="page">임대료</a>
-      <a href="https://vat.bossmargin.kr/" class="boss-hub-tab">부가세</a>
-    </div>
-  </nav>
 
-  <main id="main-content" class="container page-main">
-    <div class="page-head">
-      <h2>이 상가, 권리금 회수·임대료 감당 가능한지 숫자로 확인하세요</h2>
-      <p>보증금·월세·권리금과 예상 매출만 넣으면 권리금 회수기간(18개월 기준)과 권리금 회수 주의사항, 업종별 적정 임대료율이 바로 나옵니다.</p>
-    </div>
+  <main id="main-content">
 
-    <div class="calc-grid">
-      <!-- 입력 -->
-      <section class="card" aria-label="상가 조건 입력">
-        <div class="field-group">
-          <p class="group-title">상가 조건</p>
-
-          <div class="field">
-            <label for="deposit">보증금</label>
-            <div class="input-wrap">
-              <input id="deposit" type="number" inputmode="numeric" min="0" step="100" value="5000">
-              <span class="unit">만 원</span>
-            </div>
-            <div class="chips" role="group" aria-label="보증금 빠른 선택">
-              <button type="button" class="chip" data-deposit="1000">1,000만</button>
-              <button type="button" class="chip" data-deposit="3000">3,000만</button>
-              <button type="button" class="chip" data-deposit="5000">5,000만</button>
-              <button type="button" class="chip" data-deposit="10000">1억</button>
-            </div>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Free Management Diagnosis — 04 Rent &amp; Break-even</p>
+          <h1 id="hero-title">이 상가,<br><em>감당 가능한지</em><br>숫자로 확인하세요.</h1>
+          <p class="hero-lead">보증금·월세·권리금과 예상 매출만 넣으면 권리금 회수기간(18개월 기준)과 업종별 적정 임대료율, 손익분기 매출이 바로 나옵니다.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#diagnose">임대료·손익 진단 시작 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-outline btn-lg" href="#guide">확인 기준 보기</a>
           </div>
-
-          <div class="field">
-            <label for="rent">월 임대료(월세)</label>
-            <div class="input-wrap">
-              <input id="rent" type="number" inputmode="numeric" min="0" step="10" value="220">
-              <span class="unit">만 원</span>
-            </div>
-            <span class="hint">부가세 별도·포함 여부가 매물마다 다릅니다. 계약서 기준 금액을 넣으세요.</span>
-          </div>
-
-          <div class="field">
-            <label for="mgmt">월 관리비</label>
-            <div class="input-wrap">
-              <input id="mgmt" type="number" inputmode="numeric" min="0" step="5" value="30">
-              <span class="unit">만 원</span>
-            </div>
-            <span class="hint">냉난방·청소·공용전기 등 고정 관리비. 없으면 0.</span>
-          </div>
-
-          <div class="field">
-            <label for="premium">권리금</label>
-            <div class="input-wrap">
-              <input id="premium" type="number" inputmode="numeric" min="0" step="100" value="3000">
-              <span class="unit">만 원</span>
-            </div>
-            <span class="hint">시설·영업권·거래처 권리 포함 금액. 권리금이 없으면 0.</span>
-          </div>
-
-          <div class="field">
-            <label for="facility">시설·인테리어 투자</label>
-            <div class="input-wrap">
-              <input id="facility" type="number" inputmode="numeric" min="0" step="100" value="2000">
-              <span class="unit">만 원</span>
-            </div>
-            <span class="hint">인수 후 새로 들이는 공사·집기 비용. 안 들이면 0.</span>
-          </div>
-
-          <div class="field">
-            <label for="lease">잔여 임대기간</label>
-            <div class="input-wrap">
-              <input id="lease" type="number" inputmode="numeric" min="0" step="1" value="24">
-              <span class="unit">개월</span>
-            </div>
-            <span class="hint">계약서상 남은 기간. 권리금 회수 가능성을 가늠합니다.</span>
-          </div>
-
-          <div class="field">
-            <label for="escalation">연 임대료 상승률</label>
-            <div class="input-wrap">
-              <input id="escalation" type="number" inputmode="decimal" min="0" step="0.1" value="3">
-              <span class="unit">%</span>
-            </div>
-            <span class="hint">상가건물 임대차보호법상 인상 상한은 5%입니다. 갱신 조건을 넣어 보세요.</span>
-          </div>
+          <ul class="hero-terms">
+            <li>무료 · 로그인 없음</li>
+            <li>업종별 적정 임대료율</li>
+            <li>권리금 회수 18개월 기준</li>
+          </ul>
         </div>
 
-        <div class="field-group">
-          <p class="group-title">매출과 비용</p>
-
-          <div class="field">
-            <label for="industry">업종</label>
-            <div class="input-wrap">
-              <select id="industry" class="select-input">
-                <option value="food" selected>음식점·주점</option>
-                <option value="cafe">카페·디저트</option>
-                <option value="retail">소매·편의점</option>
-                <option value="service">서비스·미용·학원</option>
-                <option value="etc">기타·무인 매장</option>
-              </select>
+        <div class="hero-visual">
+          <div class="sheet" aria-label="임대료·권리금 진단 예시 화면">
+            <div class="sheet-head"><span>Rent &amp; Goodwill Ledger</span><span class="k">예시 화면</span></div>
+            <div class="sheet-body">
+              <div class="sheet-title">월 매출 2,000만 · 월세 220만 · 권리금 3,000만</div>
+              <p class="sheet-meta">음식점·주점 · 보증금 5,000만 · 관리비 30만 · 시설 2,000만</p>
+              <div class="sheet-table">
+                <div class="sheet-row"><span class="n">01</span><span class="t">월 순수익</span><span class="v">530만 원</span></div>
+                <div class="sheet-row"><span class="n">02</span><span class="t">적정 임대료율</span><span class="v">11.0%</span></div>
+                <div class="sheet-row"><span class="n">03</span><span class="t">권리금 회수기간</span><span class="v">5.7개월</span></div>
+                <div class="sheet-row"><span class="n">04</span><span class="t">총 투자 회수기간</span><span class="v">18.9개월</span></div>
+                <div class="sheet-row is-total"><span class="n">05</span><span class="t">손익분기 매출</span><span class="v">1,185만 원</span></div>
+              </div>
+              <div class="sheet-highlight"><span>음식점 권장 8~12% 이내</span><strong>적정 범위</strong></div>
             </div>
-            <span class="hint">업종에 따라 적정 임대료율 기준이 달라집니다.</span>
+            <div class="sheet-foot"><span>부가세·취득세·중개보수 제외</span><span>참고용 시뮬레이션</span></div>
           </div>
-
-          <div class="field">
-            <label for="revenue">월 예상 매출</label>
-            <div class="input-wrap">
-              <input id="revenue" type="number" inputmode="numeric" min="0" step="100" value="2000">
-              <span class="unit">만 원</span>
-            </div>
-            <div class="chips" role="group" aria-label="매출 빠른 선택">
-              <button type="button" class="chip" data-revenue="1000">1,000만</button>
-              <button type="button" class="chip" data-revenue="2000">2,000만</button>
-              <button type="button" class="chip" data-revenue="3000">3,000만</button>
-              <button type="button" class="chip" data-revenue="5000">5,000만</button>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="cogs">원가율 (식자재·상품 원가)</label>
-            <div class="input-wrap">
-              <input id="cogs" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="35">
-              <span class="unit">%</span>
-            </div>
-            <span class="hint">매출 대비 원가 비중. 음식점 30~40%, 카페 25~35%, 소매 50~70%가 흔합니다.</span>
-          </div>
-
-          <div class="field">
-            <label for="labor">월 인건비</label>
-            <div class="input-wrap">
-              <input id="labor" type="number" inputmode="numeric" min="0" step="10" value="400">
-              <span class="unit">만 원</span>
-            </div>
-            <span class="hint">주휴수당·4대보험 포함 금액. <a href="https://alba.bossmargin.kr/">알바 실부담금 계산기</a>에서 확인할 수 있습니다.</span>
-          </div>
-
-          <div class="field">
-            <label for="other">기타 월 고정비</label>
-            <div class="input-wrap">
-              <input id="other" type="number" inputmode="numeric" min="0" step="10" value="120">
-              <span class="unit">만 원</span>
-            </div>
-            <span class="hint">공과금·배달앱 수수료·카드 수수료·보험·수리비 등.</span>
-          </div>
+          <p class="sheet-note">예시 화면입니다. 아래 입력값(보증금·월세·권리금·매출)에 따라 즉시 다시 계산됩니다.</p>
         </div>
-      </section>
+      </div>
 
-      <!-- 결과 -->
-      <section class="results" aria-label="계산 결과" aria-live="polite">
-        <div class="card">
-          <div class="kpi-grid">
-            <div class="kpi highlight">
-              <span class="kpi-label">권리금 회수기간</span>
-              <span class="kpi-value" id="r-premium-months">—</span>
-            </div>
-            <div class="kpi">
-              <span class="kpi-label">적정 임대료율</span>
-              <span class="kpi-value" id="r-rent-ratio">0<small>%</small></span>
-            </div>
-            <div class="kpi">
-              <span class="kpi-label">월 순수익</span>
-              <span class="kpi-value" id="r-profit">0<small>만 원</small></span>
-            </div>
-            <div class="kpi">
-              <span class="kpi-label">총 투자 회수기간</span>
-              <span class="kpi-value" id="r-invest-months">—</span>
-            </div>
-          </div>
+      <div class="container">
+        <div class="hero-strip">
+          <ul>
+            <li><span class="hs-val">8~12<small>%</small></span><span class="hs-label">음식점·주점 적정 임대료율</span></li>
+            <li><span class="hs-val">18<small>개월</small></span><span class="hs-label">권리금 회수 경험칙 기준</span></li>
+            <li><span class="hs-val">5<small>년</small></span><span class="hs-label">임대료 인상 시나리오</span></li>
+            <li><span class="hs-val">5<small>%</small></span><span class="hs-label">상가 임대차법 인상 상한</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-          <div class="safety" style="margin-top:14px">
-            <div class="safety-head">
-              <span class="safety-title" id="verdict-title">적정 임대료율 판정</span>
-              <span class="safety-ratio" id="verdict-ratio">—</span>
-            </div>
-            <div class="safety-bar"><div class="safety-fill" id="verdict-fill"></div></div>
-            <p class="safety-desc" id="verdict-desc">매출과 월 임대료를 입력하면 업종 기준으로 판정합니다.</p>
-          </div>
+    <section class="place-cta" aria-label="보스마진 무료 플레이스 진단 안내">
+      <div class="container place-cta-in">
+        <div class="pc-copy">
+          <p class="pc-label">Naver Place — Free Diagnosis</p>
+          <h2 class="pc-title">계산만으로는 안 남습니다. <em>손님이 들어올 문</em>을 점검하세요.</h2>
+          <p class="pc-desc">네이버 플레이스의 빈칸 여섯 항목을 점검해, 먼저 고칠 것 3가지를 정리한 무료 진단 리포트를 보내드립니다.</p>
+        </div>
+        <div class="pc-action">
+          <a class="btn btn-light btn-lg" href="https://bossmargin.kr/#request">보스마진 무료 플레이스 진단 신청 <span aria-hidden="true">→</span></a>
+          <p class="pc-note">영업일 1~2일 회신 · 문자·이메일만 · 전화 영업 없음</p>
+        </div>
+      </div>
+    </section>
 
-          <div class="prepay-card" id="risk-card" hidden>
-            <p><strong>권리금 회수 점검</strong></p>
-            <p id="risk-line">—</p>
-          </div>
-
-          <div class="prepay-card" id="bep-card" hidden style="margin-top:10px; background:var(--blue-light); border-color:#BFDBFE; color:#1E3A8A;">
-            <p><strong>손익분기 매출</strong></p>
-            <p id="bep-line">—</p>
-          </div>
-          <p class="calc-basis"><strong>계산 기준</strong> 2027년 기준 · 월 순수익 = 매출×(1−원가율) − (월세+관리비+인건비+기타 고정비), 권리금 회수기간 = 권리금 ÷ 월 순수익으로 계산합니다. 적정 임대료율은 업종별 실무 범위(음식점 8~12%, 카페·서비스 10~15%, 소매 5~10%)로 판정하고, 임대료 상승률은 입력값을 연 복리로 적용합니다. 부가세·취득세·중개보수는 포함하지 않습니다.</p>
-
-          <div class="prepay-card" id="rent-unit-monthly-card" style="margin-top:12px;background:#fff;border:1px solid #e2e8f0;color:#0f172a;">
-            <p style="margin:0 0 8px;"><strong>건당 → 월간 손익 연결 표</strong></p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-              <label style="font-size:12px;color:#475569;font-weight:700;">객단가 (원)
-                <input type="number" id="rent-unit-price" value="20000" min="100" step="1000" inputmode="numeric" style="width:100%;margin-top:4px;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:13px;font-weight:700;">
-              </label>
-              <label style="font-size:12px;color:#475569;font-weight:700;">월 건수 (건)
-                <input type="number" id="rent-unit-count" value="500" min="1" step="10" inputmode="numeric" style="width:100%;margin-top:4px;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:13px;font-weight:700;">
-              </label>
-            </div>
-            <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
-              <tbody>
-                <tr style="border-bottom:1px solid #f1f5f9;">
-                  <td style="padding:5px 0;color:#64748b;">월 합계 매출 (객단가×건수)</td>
-                  <td id="rent-unit-monthly-rev" style="padding:5px 0;text-align:right;font-weight:700;">-</td>
-                </tr>
-                <tr style="border-bottom:1px solid #f1f5f9;">
-                  <td style="padding:5px 0;color:#64748b;">월 예상 순이익 (고정비·원가율 반영)</td>
-                  <td id="rent-unit-monthly-profit" style="padding:5px 0;text-align:right;font-weight:700;">-</td>
-                </tr>
-                <tr>
-                  <td style="padding:5px 0;color:#64748b;">손익분기 건수 (손익분기 매출÷객단가)</td>
-                  <td id="rent-unit-bep-count" style="padding:5px 0;text-align:right;font-weight:800;color:#1b64da;">-</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div id="next-calc-box" class="next-calc-box" aria-label="이어서 계산하기" style="margin-top:14px;">
-            <p style="margin:0 0 8px;font-size:12px;font-weight:700;color:#475569;letter-spacing:.02em;">이어서 계산하기</p>
-            <div id="next-calc-cards" style="display:grid;grid-template-columns:1fr;gap:8px;"></div>
-          </div>
-          <div style="margin-top:12px;">
-            <button type="button" id="share-copy-btn" style="width:100%;min-height:44px;padding:10px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#1e293b;font-size:13.5px;font-weight:600;cursor:pointer;line-height:1.35;">내 계산 결과 1클릭 복사 (카톡·스레드 공유용)</button>
-          </div>
-          <div id="bm-diag-card" data-bm-diag></div>
-          <div style="margin:8px 0 0;padding:8px 11px;border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;box-sizing:border-box;">
-            <span style="font-size:12px;color:#475569;font-weight:600;">신청 전 망설여지신다면?</span>
-            <a href="https://bossmargin.kr/diagnosis/?utm_source=boss-rent&utm_medium=cross&utm_campaign=diag#sample" style="font-size:12.5px;font-weight:800;color:#1b64da;text-decoration:none;white-space:nowrap;">무료 진단서 A4 샘플 보기 →</a>
-          </div>
-          <div class="bm-savings-banner" style="margin:10px 0 0;padding:12px 13px;border:1px solid #bfdbfe;border-radius:12px;background:#eff6ff;box-sizing:border-box;width:100%;word-break:keep-all;">
-            <p style="margin:0 0 8px;font-size:13px;line-height:1.5;font-weight:700;color:#0f172a;">계산된 월 고정비 중 인터넷·CCTV·POS만 정리해도 월 5~12만 원(연 최대 144만 원)이 남습니다. <span style="font-weight:500;font-size:11.5px;color:#475569;">(예상 범위 · 실익 없으면 0원)</span></p>
-            <a class="bm-sv-cta" href="https://bossmargin.kr/savings/?utm_source=boss-rent&utm_medium=cross&utm_campaign=savings" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;padding:9px 12px;border-radius:9px;background:#1b64da;color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;box-sizing:border-box;text-align:center;">인터넷·CCTV·POS 30초 절감액 확인하기 →</a>
-          </div>
-          <div style="margin-top:14px;padding-top:14px;border-top:1px solid #e2e8f0;" aria-label="함께 보면 좋은 계산기">
-            <p style="margin:0 0 8px;font-size:13px;font-weight:800;color:#0f172a;">함께 보면 좋은 계산기</p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <a href="https://bossmargin.kr/" style="display:block;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;text-decoration:none;color:#0f172a;font-size:13px;font-weight:700;">순수익 계산기 <span style="display:block;font-size:11.5px;font-weight:500;color:#64748b;">매출·원가·순이익</span></a>
-              <a href="https://alba.bossmargin.kr/" style="display:block;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;text-decoration:none;color:#0f172a;font-size:13px;font-weight:700;">알바 실부담금 <span style="display:block;font-size:11.5px;font-weight:500;color:#64748b;">주휴수당·4대보험 계산</span></a>
-              <a href="https://loan.bossmargin.kr/" style="display:block;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;text-decoration:none;color:#0f172a;font-size:13px;font-weight:700;">대출 이자 계산기 <span style="display:block;font-size:11.5px;font-weight:500;color:#64748b;">원리금·거치기간 비교</span></a>
-              <a href="https://vat.bossmargin.kr/" style="display:block;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;text-decoration:none;color:#0f172a;font-size:13px;font-weight:700;">부가세 계산기 <span style="display:block;font-size:11.5px;font-weight:500;color:#64748b;">간이 vs 일반 유불리</span></a>
-            </div>
-          </div>
+    <!-- ================= 04 DIAGNOSE ================= -->
+    <section class="section calc-section" id="diagnose" aria-labelledby="diag-title">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-label">04 — Diagnose</p>
+          <h2 class="sec-title" id="diag-title">그 상가, <em>감당 가능한지</em> 숫자로 판정합니다.</h2>
+          <p class="sec-lead">보증금·월세·관리비·권리금과 예상 매출을 넣으면 월 순수익, 업종별 적정 임대료율, 권리금 회수기간, 손익분기 매출을 한 번에 계산합니다.</p>
         </div>
 
-        <div class="card">
-          <div class="schedule-head">
-            <h3>임대료 상승 시나리오 (5년)</h3>
-            <div style="display:flex; gap:6px">
-              <button type="button" class="btn btn-ghost btn-sm" id="csv-btn">CSV 저장</button>
-              <button type="button" class="btn btn-ghost btn-sm" id="toggle-table" aria-expanded="true">접기</button>
+        <div class="calc-grid">
+          <!-- 입력 -->
+          <section class="calc-input" aria-label="상가 조건 입력">
+            <div class="card">
+              <p class="group-title">상가 조건</p>
+
+              <div class="field">
+                <label for="deposit">보증금</label>
+                <div class="input-wrap">
+                  <input id="deposit" type="number" inputmode="numeric" min="0" step="100" value="5000">
+                  <span class="unit">만 원</span>
+                </div>
+                <div class="chips" role="group" aria-label="보증금 빠른 선택">
+                  <button type="button" class="chip" data-deposit="1000">1,000만</button>
+                  <button type="button" class="chip" data-deposit="3000">3,000만</button>
+                  <button type="button" class="chip" data-deposit="5000">5,000만</button>
+                  <button type="button" class="chip" data-deposit="10000">1억</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="rent">월 임대료(월세)</label>
+                <div class="input-wrap">
+                  <input id="rent" type="number" inputmode="numeric" min="0" step="10" value="220">
+                  <span class="unit">만 원</span>
+                </div>
+                <span class="hint">부가세 별도·포함 여부가 매물마다 다릅니다. 계약서 기준 금액을 넣으세요.</span>
+              </div>
+
+              <div class="field">
+                <label for="mgmt">월 관리비</label>
+                <div class="input-wrap">
+                  <input id="mgmt" type="number" inputmode="numeric" min="0" step="5" value="30">
+                  <span class="unit">만 원</span>
+                </div>
+                <span class="hint">냉난방·청소·공용전기 등 고정 관리비. 없으면 0.</span>
+              </div>
+
+              <div class="field">
+                <label for="premium">권리금</label>
+                <div class="input-wrap">
+                  <input id="premium" type="number" inputmode="numeric" min="0" step="100" value="3000">
+                  <span class="unit">만 원</span>
+                </div>
+                <span class="hint">시설·영업권·거래처 권리 포함 금액. 권리금이 없으면 0.</span>
+              </div>
+
+              <div class="field">
+                <label for="facility">시설·인테리어 투자</label>
+                <div class="input-wrap">
+                  <input id="facility" type="number" inputmode="numeric" min="0" step="100" value="2000">
+                  <span class="unit">만 원</span>
+                </div>
+                <span class="hint">인수 후 새로 들이는 공사·집기 비용. 안 들이면 0.</span>
+              </div>
+
+              <div class="field">
+                <label for="lease">잔여 임대기간</label>
+                <div class="input-wrap">
+                  <input id="lease" type="number" inputmode="numeric" min="0" step="1" value="24">
+                  <span class="unit">개월</span>
+                </div>
+                <span class="hint">계약서상 남은 기간. 권리금 회수 가능성을 가늠합니다.</span>
+              </div>
+
+              <div class="field">
+                <label for="escalation">연 임대료 상승률</label>
+                <div class="input-wrap">
+                  <input id="escalation" type="number" inputmode="decimal" min="0" step="0.1" value="3">
+                  <span class="unit">%</span>
+                </div>
+                <span class="hint">상가건물 임대차보호법상 인상 상한은 5%입니다. 갱신 조건을 넣어 보세요.</span>
+              </div>
             </div>
-          </div>
-          <div class="schedule-wrap" id="schedule-wrap">
-            <table class="schedule">
-              <thead>
-                <tr>
-                  <th scope="col">연차</th>
-                  <th scope="col">월 임대료</th>
-                  <th scope="col">연간 임대료</th>
-                  <th scope="col">누적 임대료</th>
-                </tr>
-              </thead>
-              <tbody id="scenario-body"></tbody>
-            </table>
-          </div>
-          <p class="disclaimer">
-            ※ 갱신 시점과 협상에 따라 실제 인상률은 달라집니다. 상가건물 임대차보호법상 인상 상한(5%)도 함께 확인하세요.
+
+            <div class="card">
+              <p class="group-title">매출과 비용</p>
+
+              <div class="field">
+                <label for="industry">업종</label>
+                <div class="input-wrap">
+                  <select id="industry" class="select-input">
+                    <option value="food" selected>음식점·주점</option>
+                    <option value="cafe">카페·디저트</option>
+                    <option value="retail">소매·편의점</option>
+                    <option value="service">서비스·미용·학원</option>
+                    <option value="etc">기타·무인 매장</option>
+                  </select>
+                </div>
+                <span class="hint">업종에 따라 적정 임대료율 기준이 달라집니다.</span>
+              </div>
+
+              <div class="field">
+                <label for="revenue">월 예상 매출</label>
+                <div class="input-wrap">
+                  <input id="revenue" type="number" inputmode="numeric" min="0" step="100" value="2000">
+                  <span class="unit">만 원</span>
+                </div>
+                <div class="chips" role="group" aria-label="매출 빠른 선택">
+                  <button type="button" class="chip" data-revenue="1000">1,000만</button>
+                  <button type="button" class="chip" data-revenue="2000">2,000만</button>
+                  <button type="button" class="chip" data-revenue="3000">3,000만</button>
+                  <button type="button" class="chip" data-revenue="5000">5,000만</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="cogs">원가율 (식자재·상품 원가)</label>
+                <div class="input-wrap">
+                  <input id="cogs" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="35">
+                  <span class="unit">%</span>
+                </div>
+                <span class="hint">매출 대비 원가 비중. 음식점 30~40%, 카페 25~35%, 소매 50~70%가 흔합니다.</span>
+              </div>
+
+              <div class="field">
+                <label for="labor">월 인건비</label>
+                <div class="input-wrap">
+                  <input id="labor" type="number" inputmode="numeric" min="0" step="10" value="400">
+                  <span class="unit">만 원</span>
+                </div>
+                <span class="hint">주휴수당·4대보험 포함 금액. <a href="https://alba.bossmargin.kr/">알바 인건비 진단기</a>에서 확인할 수 있습니다.</span>
+              </div>
+
+              <div class="field">
+                <label for="other">기타 월 고정비</label>
+                <div class="input-wrap">
+                  <input id="other" type="number" inputmode="numeric" min="0" step="10" value="120">
+                  <span class="unit">만 원</span>
+                </div>
+                <span class="hint">공과금·배달앱 수수료·카드 수수료·보험·수리비 등.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 결과 -->
+          <section class="calc-result" aria-label="계산 결과" aria-live="polite">
+            <div class="card">
+              <div class="kpi-grid">
+                <div class="kpi highlight">
+                  <span class="kpi-label">권리금 회수기간</span>
+                  <span class="kpi-value" id="r-premium-months">—</span>
+                </div>
+                <div class="kpi">
+                  <span class="kpi-label">적정 임대료율</span>
+                  <span class="kpi-value" id="r-rent-ratio">0<small>%</small></span>
+                </div>
+                <div class="kpi">
+                  <span class="kpi-label">월 순수익</span>
+                  <span class="kpi-value" id="r-profit">0<small>만 원</small></span>
+                </div>
+                <div class="kpi">
+                  <span class="kpi-label">총 투자 회수기간</span>
+                  <span class="kpi-value" id="r-invest-months">—</span>
+                </div>
+              </div>
+
+              <div class="safety">
+                <div class="safety-head">
+                  <span class="safety-title" id="verdict-title">적정 임대료율 판정</span>
+                  <span class="safety-ratio" id="verdict-ratio">—</span>
+                </div>
+                <div class="safety-bar"><div class="safety-fill" id="verdict-fill"></div></div>
+                <p class="safety-desc" id="verdict-desc">매출과 월 임대료를 입력하면 업종 기준으로 판정합니다.</p>
+              </div>
+
+              <div class="prepay-card" id="risk-card" hidden>
+                <p><strong>권리금 회수 점검</strong></p>
+                <p id="risk-line">—</p>
+              </div>
+
+              <div class="prepay-card bep-card" id="bep-card" hidden>
+                <p><strong>손익분기 매출</strong></p>
+                <p id="bep-line">—</p>
+              </div>
+
+              <p class="calc-basis"><strong>계산 기준</strong> 2027년 기준 · 월 순수익 = 매출×(1−원가율) − (월세+관리비+인건비+기타 고정비), 권리금 회수기간 = 권리금 ÷ 월 순수익으로 계산합니다. 적정 임대료율은 업종별 실무 범위(음식점 8~12%, 카페·서비스 10~15%, 소매 5~10%)로 판정하고, 임대료 상승률은 입력값을 연 복리로 적용합니다. 부가세·취득세·중개보수는 포함하지 않습니다.</p>
+
+              <div class="unit-card" id="rent-unit-monthly-card">
+                <p class="unit-title">건당 → 월간 손익 연결 표</p>
+                <div class="unit-grid">
+                  <label>객단가 (원)
+                    <input type="number" id="rent-unit-price" value="20000" min="100" step="1000" inputmode="numeric">
+                  </label>
+                  <label>월 건수 (건)
+                    <input type="number" id="rent-unit-count" value="500" min="1" step="10" inputmode="numeric">
+                  </label>
+                </div>
+                <table class="unit-table">
+                  <tbody>
+                    <tr>
+                      <td>월 합계 매출 (객단가×건수)</td>
+                      <td id="rent-unit-monthly-rev">-</td>
+                    </tr>
+                    <tr>
+                      <td>월 예상 순이익 (고정비·원가율 반영)</td>
+                      <td id="rent-unit-monthly-profit">-</td>
+                    </tr>
+                    <tr>
+                      <td>손익분기 건수 (손익분기 매출÷객단가)</td>
+                      <td id="rent-unit-bep-count">-</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="next-calc-box" class="next-calc-box" aria-label="이어서 계산하기">
+              <p class="next-calc-title">이어서 계산하기</p>
+              <div id="next-calc-cards" class="next-calc-cards"></div>
+            </div>
+
+            <button type="button" id="share-copy-btn" class="share-btn">내 계산 결과 1클릭 복사 (카톡·스레드 공유용)</button>
+
+            <div id="bm-diag-card" data-bm-diag></div>
+
+            <div class="card">
+              <div class="schedule-head">
+                <h3>임대료 상승 시나리오 (5년)</h3>
+                <div>
+                  <button type="button" class="btn btn-ghost btn-sm" id="csv-btn">CSV 저장</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="toggle-table" aria-expanded="true">접기</button>
+                </div>
+              </div>
+              <div class="schedule-wrap" id="schedule-wrap">
+                <table class="schedule">
+                  <thead>
+                    <tr>
+                      <th scope="col">연차</th>
+                      <th scope="col">월 임대료</th>
+                      <th scope="col">연간 임대료</th>
+                      <th scope="col">누적 임대료</th>
+                    </tr>
+                  </thead>
+                  <tbody id="scenario-body"></tbody>
+                </table>
+              </div>
+              <p class="disclaimer">
+                ※ 갱신 시점과 협상에 따라 실제 인상률은 달라집니다. 상가건물 임대차보호법상 인상 상한(5%)도 함께 확인하세요.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 GUIDE ================= -->
+    <section class="section guide-section" id="guide" aria-labelledby="guide-title">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-label">05 — Field Guide</p>
+          <h2 id="guide-title">실전 가이드 — 상가 계약 전에<br>확인할 4가지 숫자</h2>
+          <p class="guide-lead">임대료가 비싼지 싼지는 절대 금액으로 알 수 없습니다. 매출과 마진에 견줘야 판단이 됩니다.</p>
+        </div>
+        <div class="guide-body">
+          <h3>1. 적정 임대료율 — 업종마다 한계선이 다릅니다</h3>
+          <p>
+            상가 임대료를 볼 때 가장 먼저 보는 숫자는 <strong>월 매출 대비 월 임대료 비율</strong>입니다.
+            업종별로 통용되는 무리 없는 범위는 다음과 같습니다.
           </p>
-        </div>
-      </section>
-    </div>
+          <div class="table-scroll"><table class="doc-table">
+            <caption>업종별 적정 임대료율(월 임대료 ÷ 월 매출) — 실무 통용 범위</caption>
+            <thead>
+              <tr><th>업종</th><th>무리 없는 범위</th><th>주의가 필요한 신호</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>음식점·주점</td><td>8~12%</td><td>15% 초과면 원가·인건비를 줄여도 남는 게 거의 없습니다</td></tr>
+              <tr><td>카페·디저트</td><td>10~15%</td><td>객단가가 낮아 매출 변동에 취약합니다</td></tr>
+              <tr><td>소매·편의점</td><td>5~10%</td><td>원가율이 높아 임대료 비중이 조금만 올라도 적자</td></tr>
+              <tr><td>서비스·미용·학원</td><td>10~15%</td><td>재방문율이 매출을 좌우합니다</td></tr>
+              <tr><td>기타·무인 매장</td><td>8~12%</td><td>무인은 인건비 대신 임대료가 최대 고정비입니다</td></tr>
+            </tbody>
+          </table></div>
+          <p>
+            예를 들어 월 매출 2,000만 원인 음식점이 월세 220만 원(관리비 별도)이라면 임대료율은 11%로,
+            음식점 기준 상한(12%) 안쪽입니다. 같은 220만 원이라도 매출이 1,500만 원이면 14.7%가 되어
+            주의 구간으로 들어갑니다. <strong>임대료는 금액이 아니라 비율로 봐야 하는 이유</strong>입니다.
+            업종별 원가·인건비 구조에 따른 한계선과 협상 기준은 <a href="/guide/optimal-rent-ratio/">매출 대비 적정 월세 비율, 업종별 한계선 가이드</a>에서 더 자세히 다룹니다.
+          </p>
 
-    <!-- 한식 프랜차이즈 창업 상담 CPA (디비디비딥 전용 링크) — 결과 하단 단독 배너, 진단 폼과 물리적으로 분리 -->
-    <section aria-label="창업 상담 안내(광고)" style="max-width:820px;margin:28px auto 0;padding:0 4px;box-sizing:border-box;">
-      <div style="padding:24px 20px;border:1px solid #cbd5e1;border-radius:16px;background:#f8fafc;box-sizing:border-box;">
-        <p style="margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.06em;color:#1b64da;">창업 상담 안내</p>
-        <p style="margin:0 0 8px;font-size:17px;line-height:1.5;font-weight:800;color:#0f172a;word-break:keep-all;">권리금 계산은 끝났는데, 그 자리에서 뭘 할지는 아직이라면</p>
-        <p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#3c4a66;word-break:keep-all;">상가를 잡기 전에 업종과 창업 비용을 같이 보는 편이 안전합니다. 홀과 배달을 함께 운영하는 한식 프랜차이즈로, 기존 음식점을 이어받아 업종을 바꾸는 상담도 받을 수 있습니다. 점포 조건에 따라 안내 내용은 달라집니다.</p>
-        <a href="https://dbdbdeep.com/ma/link.php?lncd=S00282495HC06121410U" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:12px 16px;border-radius:10px;background:#1b64da;color:#fff;font-size:15px;font-weight:800;text-decoration:none;box-sizing:border-box;text-align:center;">한식 프랜차이즈 창업 상담 신청 →</a>
-        <p style="margin:12px 0 0;font-size:12px;line-height:1.6;color:#64748b;">* 본 페이지는 광고업체로부터 경제적 대가를 받기로 하고 작성되었습니다.<br>* 가맹 계약 전에는 정보공개서를 받아 확인하세요.</p>
-      </div>
-    </section>
+          <h3>2. 권리금 회수기간 — 18~24개월 안에 돌아오는가</h3>
+          <p>
+            권리금은 <strong>권리금 ÷ 월 순수익</strong>으로 회수기간을 계산합니다. 월 순수익은 매출에서 원가,
+            인건비, 임대료·관리비, 기타 고정비를 모두 뺀 금액입니다. 매출이 아니라 통장에 남는 돈으로 나눠야
+            실제 회수 속도가 나옵니다.
+          </p>
+          <p>
+            업계에서 흔히 말하는 18개월 법칙은 "권리금을 18개월 안에 회수할 수 있는 매물이 좋은 매물"이라는
+            경험칙입니다. 3,000만 원 권리금을 18개월에 회수하려면 월 순수익이 약 167만 원 이상이어야 합니다.
+            회수기간이 24개월을 넘고 잔여 임대기간이 그보다 짧다면, 계약 갱신이 안 될 경우 권리금을 회수하지
+            못하고 나올 위험이 있습니다. 상가건물 임대차보호법은 권리금 회수 기회를 보호하지만, 분쟁이
+            생기면 시간과 비용이 듭니다. 바닥·영업·시설 권리금 구분과 적정 상한선 역산법은 <a href="/guide/goodwill-recovery/">상가 권리금 회수기간 18개월 법칙 가이드</a>를 참고하세요.
+          </p>
 
-    <!-- 실전 가이드 -->
-    <section class="guide-section" id="guide" aria-labelledby="guide-title">
-      <h2 id="guide-title">실전 가이드 — 상가 계약 전에 확인할 4가지 숫자</h2>
-      <p class="guide-lead">임대료가 비싼지 싼지는 절대 금액으로 알 수 없습니다. 매출과 마진에 견줘야 판단이 됩니다.</p>
-      <div class="guide-body">
-        <h3>1. 적정 임대료율 — 업종마다 한계선이 다릅니다</h3>
-        <p>
-          상가 임대료를 볼 때 가장 먼저 보는 숫자는 <strong>월 매출 대비 월 임대료 비율</strong>입니다.
-          업종별로 통용되는 무리 없는 범위는 다음과 같습니다.
-        </p>
-        <div class="table-wrap"><table class="doc-table">
-          <caption>업종별 적정 임대료율(월 임대료 ÷ 월 매출) — 실무 통용 범위</caption>
-          <thead>
-            <tr><th>업종</th><th>무리 없는 범위</th><th>주의가 필요한 신호</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>음식점·주점</td><td>8~12%</td><td>15% 초과면 원가·인건비를 줄여도 남는 게 거의 없습니다</td></tr>
-            <tr><td>카페·디저트</td><td>10~15%</td><td>객단가가 낮아 매출 변동에 취약합니다</td></tr>
-            <tr><td>소매·편의점</td><td>5~10%</td><td>원가율이 높아 임대료 비중이 조금만 올라도 적자</td></tr>
-            <tr><td>서비스·미용·학원</td><td>10~15%</td><td>재방문율이 매출을 좌우합니다</td></tr>
-            <tr><td>기타·무인 매장</td><td>8~12%</td><td>무인은 인건비 대신 임대료가 최대 고정비입니다</td></tr>
-          </tbody>
-        </table></div>
-        <p>
-          예를 들어 월 매출 2,000만 원인 음식점이 월세 220만 원(관리비 별도)이라면 임대료율은 11%로,
-          음식점 기준 상한(12%) 안쪽입니다. 같은 220만 원이라도 매출이 1,500만 원이면 14.7%가 되어
-          주의 구간으로 들어갑니다. <strong>임대료는 금액이 아니라 비율로 봐야 하는 이유</strong>입니다.
-          업종별 원가·인건비 구조에 따른 한계선과 협상 기준은 <a href="/guide/optimal-rent-ratio/">매출 대비 적정 월세 비율, 업종별 한계선 가이드</a>에서 더 자세히 다룹니다.
-        </p>
+          <h3>3. 보증금은 몇 개월치인가</h3>
+          <p>
+            보증금을 월 임대료로 나누면 <strong>몇 개월치 보증금</strong>인지 나옵니다. 흔한 범위는 10~20개월치입니다.
+            보증금이 높으면 월 임대료 부담은 줄지만 목돈이 묶이고, 사업이 흔들릴 때 이 돈을 바로 쓸 수 없습니다.
+            반대로 보증금이 낮으면 매달 나가는 현금이 늘어 초기 현금흐름이 빠듯해집니다.
+          </p>
+          <p>
+            특히 권리금과 시설비까지 더한 <strong>총 투자금</strong>이 얼마인지, 그 금액을 몇 개월 만에 회수하는지를
+            함께 보세요. 보증금은 나중에 돌려받는 돈이지만, 권리금과 시설비는 회수하지 못하면 그대로 손실입니다.
+          </p>
 
-        <h3>2. 권리금 회수기간 — 18~24개월 안에 돌아오는가</h3>
-        <p>
-          권리금은 <strong>권리금 ÷ 월 순수익</strong>으로 회수기간을 계산합니다. 월 순수익은 매출에서 원가,
-          인건비, 임대료·관리비, 기타 고정비를 모두 뺀 금액입니다. 매출이 아니라 통장에 남는 돈으로 나눠야
-          실제 회수 속도가 나옵니다.
-        </p>
-        <p>
-          업계에서 흔히 말하는 18개월 법칙은 "권리금을 18개월 안에 회수할 수 있는 매물이 좋은 매물"이라는
-          경험칙입니다. 3,000만 원 권리금을 18개월에 회수하려면 월 순수익이 약 167만 원 이상이어야 합니다.
-          회수기간이 24개월을 넘고 잔여 임대기간이 그보다 짧다면, 계약 갱신이 안 될 경우 권리금을 회수하지
-          못하고 나올 위험이 있습니다. 상가건물 임대차보호법은 권리금 회수 기회를 보호하지만, 분쟁이
-          생기면 시간과 비용이 듭니다. 바닥·영업·시설 권리금 구분과 적정 상한선 역산법은 <a href="/guide/goodwill-recovery/">상가 권리금 회수기간 18개월 법칙 가이드</a>를 참고하세요.
-        </p>
+          <h3>4. 손익분기 매출과 상승률 시나리오</h3>
+          <p>
+            손익분기 매출은 임대료·관리비·인건비·기타 고정비를 원가율로 나눈 값입니다. "이 정도는 팔아야 본전"이라는
+            선을 알면, 예상 매출이 그 선보다 얼마나 위에 있는지로 계약 여부를 판단할 수 있습니다. 손익분기선에
+            겨우 닿는 매출을 가정한 매물은 작은 매출 하락만으로도 적자로 돌아섭니다.
+          </p>
+          <p>
+            마지막으로 갱신 시 임대료 인상률을 넣어 5년치를 확인하세요. 상가건물 임대차보호법상 인상 상한은
+            5%이고, 3년마다 갱신을 요구할 수 있습니다. 연 3% 인상만 가정해도 5년 뒤 월세는 약 13% 오릅니다.
+            매출이 그만큼 늘지 않으면 임대료율은 계속 올라가므로, 처음 계약할 때 <strong>인상 조건을 숫자로
+            남겨 두는 것</strong>이 중요합니다.
+          </p>
 
-        <h3>3. 보증금은 몇 개월치인가</h3>
-        <p>
-          보증금을 월 임대료로 나누면 <strong>몇 개월치 보증금</strong>인지 나옵니다. 흔한 범위는 10~20개월치입니다.
-          보증금이 높으면 월 임대료 부담은 줄지만 목돈이 묶이고, 사업이 흔들릴 때 이 돈을 바로 쓸 수 없습니다.
-          반대로 보증금이 낮으면 매달 나가는 현금이 늘어 초기 현금흐름이 빠듯해집니다.
-        </p>
-        <p>
-          특히 권리금과 시설비까지 더한 <strong>총 투자금</strong>이 얼마인지, 그 금액을 몇 개월 만에 회수하는지를
-          함께 보세요. 보증금은 나중에 돌려받는 돈이지만, 권리금과 시설비는 회수하지 못하면 그대로 손실입니다.
-        </p>
+          <h3>5. 계약서에서 확인할 조항과 협상 포인트</h3>
+          <p>
+            숫자가 맞아도 계약서에 불리한 조항이 있으면 같은 조건이 아닙니다. 서명 전에 다음 항목을 확인하세요.
+          </p>
+          <ul>
+            <li><strong>월 임대료에 부가세가 포함인지</strong>: 별도라면 월 10%가 더 나갑니다. 계산기의 임대료율이 10% 정도 낮게 보이는 착시가 생깁니다.</li>
+            <li><strong>관리비 항목</strong>: 냉난방비·수도·공용전기·청소비 중 무엇이 포함인지, 겨울철에 얼마나 오르는지 확인합니다.</li>
+            <li><strong>권리금 회수 조항</strong>: 임대인이 권리금 회수에 협조한다는 조항이 있는지, 계약 갱신 거절 사유는 무엇인지 적어 두게 요청하세요.</li>
+            <li><strong>원상복구 범위</strong>: 인테리어를 어디까지 철거해야 하는지. 철거비를 예상하지 못하면 나갈 때 수백만 원이 더 나갑니다.</li>
+            <li><strong>임대료 인상 조건</strong>: 갱신 시 인상률 상한과 시점. 5% 상한을 넘는 문구가 있으면 수정을 요청하세요.</li>
+          </ul>
+          <p>
+            협상 여지가 큰 항목은 보증금과 임대료의 비율입니다. 같은 조건이라면 보증금을 올리고 월세를 낮추는 쪽이
+            매달 현금흐름에 유리하지만, 목돈이 묶이는 부담이 있습니다. 계산기에서 보증금과 월세를 바꿔 가며
+            적정 임대료율과 월 순수익이 어떻게 달라지는지 비교해 보고 결정하세요. 권리금은 시설·영업권·거래처
+            가치를 나눠서 얼마인지 설명을 요구하면, 실제로 지급할 이유가 없는 부분을 줄일 수 있습니다.
+          </p>
+          <p>
+            마지막으로 매물의 과거 매출 자료를 요구하세요. 최근 1년 카드·배달 정산 내역이 있으면 계산기의 매출
+            칸에 넣어 볼 수 있고, 계절 변동이 큰 업종이라면 성수기와 비수기를 나눠 두 번 계산해 보는 것이 좋습니다.
+          </p>
 
-        <h3>4. 손익분기 매출과 상승률 시나리오</h3>
-        <p>
-          손익분기 매출은 임대료·관리비·인건비·기타 고정비를 원가율로 나눈 값입니다. "이 정도는 팔아야 본전"이라는
-          선을 알면, 예상 매출이 그 선보다 얼마나 위에 있는지로 계약 여부를 판단할 수 있습니다. 손익분기선에
-          겨우 닿는 매출을 가정한 매물은 작은 매출 하락만으로도 적자로 돌아섭니다.
-        </p>
-        <p>
-          마지막으로 갱신 시 임대료 인상률을 넣어 5년치를 확인하세요. 상가건물 임대차보호법상 인상 상한은
-          5%이고, 3년마다 갱신을 요구할 수 있습니다. 연 3% 인상만 가정해도 5년 뒤 월세는 약 13% 오릅니다.
-          매출이 그만큼 늘지 않으면 임대료율은 계속 올라가므로, 처음 계약할 때 <strong>인상 조건을 숫자로
-          남겨 두는 것</strong>이 중요합니다.
-        </p>
-
-        <h3>5. 계약서에서 확인할 조항과 협상 포인트</h3>
-        <p>
-          숫자가 맞아도 계약서에 불리한 조항이 있으면 같은 조건이 아닙니다. 서명 전에 다음 항목을 확인하세요.
-        </p>
-        <ul>
-          <li><strong>월 임대료에 부가세가 포함인지</strong>: 별도라면 월 10%가 더 나갑니다. 계산기의 임대료율이 10% 정도 낮게 보이는 착시가 생깁니다.</li>
-          <li><strong>관리비 항목</strong>: 냉난방비·수도·공용전기·청소비 중 무엇이 포함인지, 겨울철에 얼마나 오르는지 확인합니다.</li>
-          <li><strong>권리금 회수 조항</strong>: 임대인이 권리금 회수에 협조한다는 조항이 있는지, 계약 갱신 거절 사유는 무엇인지 적어 두게 요청하세요.</li>
-          <li><strong>원상복구 범위</strong>: 인테리어를 어디까지 철거해야 하는지. 철거비를 예상하지 못하면 나갈 때 수백만 원이 더 나갑니다.</li>
-          <li><strong>임대료 인상 조건</strong>: 갱신 시 인상률 상한과 시점. 5% 상한을 넘는 문구가 있으면 수정을 요청하세요.</li>
-        </ul>
-        <p>
-          협상 여지가 큰 항목은 보증금과 임대료의 비율입니다. 같은 조건이라면 보증금을 올리고 월세를 낮추는 쪽이
-          매달 현금흐름에 유리하지만, 목돈이 묶이는 부담이 있습니다. 계산기에서 보증금과 월세를 바꿔 가며
-          적정 임대료율과 월 순수익이 어떻게 달라지는지 비교해 보고 결정하세요. 권리금은 시설·영업권·거래처
-          가치를 나눠서 얼마인지 설명을 요구하면, 실제로 지급할 이유가 없는 부분을 줄일 수 있습니다.
-        </p>
-        <p>
-          마지막으로 매물의 과거 매출 자료를 요구하세요. 최근 1년 카드·배달 정산 내역이 있으면 계산기의 매출
-          칸에 넣어 볼 수 있고, 계절 변동이 큰 업종이라면 성수기와 비수기를 나눠 두 번 계산해 보는 것이 좋습니다.
-        </p>
-
-        <div class="guide-cta">
-          <p>💡 임대료·인건비를 반영한 진짜 순수익이 궁금하다면</p>
-          <a href="https://bossmargin.kr/">사장님 순수익 계산기에서 월 고정비로 넣어 계산하기 →</a>
+          <div class="guide-cta">
+            <p>임대료·인건비를 반영한 진짜 순수익이 궁금하다면</p>
+            <a href="https://bossmargin.kr/">보스마진 플레이스 관리(홈)에서 무료 플레이스 진단 신청하기 →</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="guide-section" aria-labelledby="faq-title">
-      <h2 id="faq-title">자주 묻는 질문</h2>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>권리금 회수기간은 어떻게 계산하나요?</summary>
-          <p>권리금 ÷ 월 순수익입니다. 월 순수익은 매출에서 원가, 인건비, 임대료·관리비, 기타 고정비를 뺀 금액입니다. 실무에서는 18~24개월 안에 회수되는지, 잔여 임대기간 안에 회수 가능한지를 함께 봅니다.</p>
-        </details>
-        <details class="faq-item">
-          <summary>적정 임대료율은 업종마다 다른가요?</summary>
-          <p>네. 월 매출 대비 월 임대료 비율로 보며, 음식점·주점 8~12%, 카페·미용·학원 10~15%, 소매·편의점 5~10%가 무리 없는 범위로 이야기됩니다. 마진 구조가 달라 업종별 한계선이 다릅니다.</p>
-        </details>
-        <details class="faq-item">
-          <summary>보증금은 몇 개월치가 적당한가요?</summary>
-          <p>월 임대료의 10~20개월치가 흔합니다. 보증금이 높으면 월 부담은 줄지만 목돈이 묶이고, 낮으면 매달 나가는 현금이 늘어납니다. 계산기의 보증금 환산값과 월 순수익을 함께 보고 결정하세요.</p>
-        </details>
-        <details class="faq-item">
-          <summary>잔여 임대기간이 짧으면 권리금을 못 받나요?</summary>
-          <p>계약 갱신 거절이나 용도 변경으로 계약이 끝나면 권리금 회수 기회가 줄어듭니다. 상가건물 임대차보호법에 권리금 회수 기회 보호 규정이 있지만 분쟁이 길어질 수 있어, 잔여 기간과 회수기간을 미리 비교해 두는 편이 안전합니다.</p>
-        </details>
-        <details class="faq-item">
-          <summary>손익분기 매출은 어떻게 쓰나요?</summary>
-          <p>임대료·관리비·인건비·기타 고정비를 원가율로 나눠 '이만큼 팔아야 본전'이 되는 매출을 구한 값입니다. 예상 매출이 이 선보다 충분히 높은지 확인하면 임대료가 감당 가능한 수준인지 판단할 수 있습니다.</p>
-        </details>
-        <details class="faq-item">
-          <summary>계산 결과가 실제 계약과 다른 이유는 무엇인가요?</summary>
-          <p>부가세 포함 여부, 관리비 항목, 카드·배달 수수료, 계절성에 따라 실제 순수익은 달라집니다. 이 계산기는 입력값 기준의 참고용 시뮬레이션이며, 계약 전에는 반드시 현장 매출 자료와 계약서를 확인하세요.</p>
-        </details>
+    <!-- ================= 06 FAQ ================= -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="sec-head">
+          <p class="sec-label">06 — FAQ</p>
+          <h2 class="sec-title" id="faq-title">자주 묻는 질문</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>권리금 회수기간은 어떻게 계산하나요?</summary>
+            <p>권리금 ÷ 월 순수익입니다. 월 순수익은 매출에서 원가, 인건비, 임대료·관리비, 기타 고정비를 뺀 금액입니다. 실무에서는 18~24개월 안에 회수되는지, 잔여 임대기간 안에 회수 가능한지를 함께 봅니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>적정 임대료율은 업종마다 다른가요?</summary>
+            <p>네. 월 매출 대비 월 임대료 비율로 보며, 음식점·주점 8~12%, 카페·미용·학원 10~15%, 소매·편의점 5~10%가 무리 없는 범위로 이야기됩니다. 마진 구조가 달라 업종별 한계선이 다릅니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>보증금은 몇 개월치가 적당한가요?</summary>
+            <p>월 임대료의 10~20개월치가 흔합니다. 보증금이 높으면 월 부담은 줄지만 목돈이 묶이고, 낮으면 매달 나가는 현금이 늘어납니다. 계산기의 보증금 환산값과 월 순수익을 함께 보고 결정하세요.</p>
+          </details>
+          <details class="faq-item">
+            <summary>잔여 임대기간이 짧으면 권리금을 못 받나요?</summary>
+            <p>계약 갱신 거절이나 용도 변경으로 계약이 끝나면 권리금 회수 기회가 줄어듭니다. 상가건물 임대차보호법에 권리금 회수 기회 보호 규정이 있지만 분쟁이 길어질 수 있어, 잔여 기간과 회수기간을 미리 비교해 두는 편이 안전합니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>손익분기 매출은 어떻게 쓰나요?</summary>
+            <p>임대료·관리비·인건비·기타 고정비를 원가율로 나눠 '이만큼 팔아야 본전'이 되는 매출을 구한 값입니다. 예상 매출이 이 선보다 충분히 높은지 확인하면 임대료가 감당 가능한 수준인지 판단할 수 있습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>계산 결과가 실제 계약과 다른 이유는 무엇인가요?</summary>
+            <p>부가세 포함 여부, 관리비 항목, 카드·배달 수수료, 계절성에 따라 실제 순수익은 달라집니다. 이 계산기는 입력값 기준의 참고용 시뮬레이션이며, 계약 전에는 반드시 현장 매출 자료와 계약서를 확인하세요.</p>
+          </details>
+        </div>
       </div>
     </section>
 
-    <section class="bm-diag-trust" style="max-width:820px;margin:48px auto 0;padding:22px 24px;border:1px solid #e2e8f0;border-radius:18px;background:#fbfcfe;">
-      <p style="margin:0 0 6px;font-size:12px;letter-spacing:.08em;color:#2b62c9;font-weight:700;">FREE CHECK · 무료 자가진단 리포트</p>
-      <h2 style="margin:0 0 10px;font-size:20px;line-height:1.4;color:#16213a;">월세·권리금 감당할 손님을 더 모으려면? '새는 돈 3가지'를 A4 한 장으로 정리해 드립니다</h2>
-      <p style="margin:0 0 12px;font-size:14px;line-height:1.7;color:#3c4a66;">진단은 무료이고, 전화·방문 영업은 하지 않습니다. 5칸 구성 샘플과 신청 방법은 안내 페이지에 그대로 공개해 두었습니다. 크몽 엑셀 템플릿(등록 준비 중)과 인터넷·CCTV·POS 고정비 비교는 필요하실 때만 선택하시면 됩니다.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;">
-        <a href="https://bossmargin.kr/diagnosis/?utm_source=boss-rent&utm_medium=cross&utm_campaign=diag#sample" style="color:#1b64da;font-weight:700;text-decoration:none;white-space:nowrap;">무료 진단서 A4 샘플 보기 →</a>
-        <a href="https://bossmargin.kr/savings/?utm_source=boss-rent&utm_medium=cross&utm_campaign=savings" style="color:#1b64da;font-weight:700;text-decoration:none;white-space:nowrap;">인터넷·CCTV·POS 30초 절감액 점검 →</a>
+    <section class="place-cta place-cta-bottom" aria-label="보스마진 무료 플레이스 진단 안내">
+      <div class="container place-cta-in">
+        <div class="pc-copy">
+          <p class="pc-label">Naver Place — Free Diagnosis</p>
+          <h2 class="pc-title">계산만으로는 안 남습니다. <em>손님이 들어올 문</em>을 점검하세요.</h2>
+          <p class="pc-desc">네이버 플레이스의 빈칸 여섯 항목을 점검해, 먼저 고칠 것 3가지를 정리한 무료 진단 리포트를 보내드립니다.</p>
+        </div>
+        <div class="pc-action">
+          <a class="btn btn-light btn-lg" href="https://bossmargin.kr/#request">보스마진 무료 플레이스 진단 신청 <span aria-hidden="true">→</span></a>
+          <p class="pc-note">영업일 1~2일 회신 · 문자·이메일만 · 전화 영업 없음</p>
+        </div>
       </div>
     </section>
+
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <nav class="footer-nav" aria-label="사이트 정보">
-        <a href="/about">서비스 소개</a>
-        <span class="sep" aria-hidden="true">·</span>
-        <a href="/privacy">개인정보처리방침</a>
-        <span class="sep" aria-hidden="true">·</span>
-        <a href="/terms">이용약관</a>
-        <span class="sep" aria-hidden="true">·</span>
-        <a href="/contact">문의하기</a>
-        <span class="sep" aria-hidden="true">·</span>
-        <a href="https://bossmargin.kr/">사장님 순수익 계산기 ↗</a>
-        <span class="sep" aria-hidden="true">·</span>
-        <a href="https://alba.bossmargin.kr/">알바 실부담금 계산기 ↗</a>
-        <span class="sep" aria-hidden="true">·</span>
-        <a href="https://loan.bossmargin.kr/">소상공인 대출 이자 계산기 ↗</a>
-        <span class="sep" aria-hidden="true">·</span>
-        <a href="https://vat.bossmargin.kr/">부가세 계산기 ↗</a>
-      </nav>
-      <p class="footer-disclaimer">
-        본 계산 결과는 입력한 조건에 따른 참고용 시뮬레이션이며, 실제 임대 조건·권리금·매출은 계약서와 현장 자료에 따릅니다.
-      </p>
-      <p class="footer-copy">© 2026 상가 임대료·권리금 계산기 · 개인 운영 · 문의 monolith.ops.kr@gmail.com</p>
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-foot">
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="logo logo-footer" href="https://bossmargin.kr/" aria-label="보스마진 홈">
+            <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+          <path d="M2 11V2h9M25 2h9v9M34 25v9h-9M11 34H2v-9" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path fill-rule="evenodd" d="M12 12h12v12H12V12zm4 4v4h4v-4h-4z" fill="currentColor"/>
+        </svg>
+            <span class="logo-text">
+              <strong>보스마진</strong>
+              <small>무료 경영·수익 진단기</small>
+            </span>
+          </a>
+          <p>동네 가게의 숫자를 읽고, 남는 돈을 지키는 무료 진단기입니다.</p>
+          <p class="foot-contact">문의 <a href="mailto:monolith.ops.kr@gmail.com">monolith.ops.kr@gmail.com</a></p>
+        </div>
+        <div class="foot-col">
+          <h4>무료 진단기</h4>
+          <a href="https://alba.bossmargin.kr/">알바 인건비 진단</a>
+          <a href="https://loan.bossmargin.kr/">대출 이자 진단</a>
+          <a href="https://rent.bossmargin.kr/">임대료·손익 진단</a>
+          <a href="https://vat.bossmargin.kr/">부가세 진단</a>
+        </div>
+        <div class="foot-col">
+          <h4>보스마진</h4>
+          <a href="https://bossmargin.kr/">플레이스 관리(홈)</a>
+          <a href="https://bossmargin.kr/#request">무료 플레이스 진단</a>
+          <a href="/about">서비스 소개</a>
+          <a href="/contact">문의하기</a>
+        </div>
+        <div class="foot-col">
+          <h4>약관</h4>
+          <a href="/privacy">개인정보처리방침</a>
+          <a href="/terms">이용약관</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>본 진단 결과는 입력한 조건에 따른 참고용 시뮬레이션이며, 실제 임대 조건·권리금·매출은 계약서와 현장 자료에 따릅니다. 부가세·취득세·중개보수는 포함하지 않습니다.</p>
+        <p class="copy">© 2026 보스마진 무료 경영·수익 진단기</p>
+      </div>
     </div>
   </footer>
 
   <script src="js/calculator.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/bm-diag.js?v=9" defer></script>
+  <script src="js/bm-diag.js?v=10" defer></script>
 </body>
 </html>

@@ -136,9 +136,9 @@
         '개월로, 기간 안에 회수 가능한 조건입니다.';
     }
     els.riskLine.textContent = text;
-    els.riskCard.style.background = res.premiumRisk === 'over' || res.monthlyProfit <= 0 ? 'var(--red-bg)' : 'var(--amber-bg)';
-    els.riskCard.style.borderColor = res.premiumRisk === 'over' || res.monthlyProfit <= 0 ? '#FECACA' : '#FDE68A';
-    els.riskCard.style.color = res.premiumRisk === 'over' || res.monthlyProfit <= 0 ? '#7F1D1D' : '#78350F';
+    els.riskCard.style.background = res.premiumRisk === 'over' || res.monthlyProfit <= 0 ? 'var(--danger-bg)' : 'var(--warn-bg)';
+    els.riskCard.style.borderColor = res.premiumRisk === 'over' || res.monthlyProfit <= 0 ? 'var(--danger-line)' : 'var(--warn-line)';
+    els.riskCard.style.color = res.premiumRisk === 'over' || res.monthlyProfit <= 0 ? 'var(--danger-ink)' : 'var(--warn-ink)';
   }
 
   function renderBep(res) {
@@ -198,7 +198,7 @@
     var monthlyProfit = Math.round(monthlyRev * marginRate - fixedCost);
     revEl.textContent = calc.formatNumber(monthlyRev) + '원';
     profitEl.textContent = calc.formatNumber(monthlyProfit) + '원';
-    profitEl.style.color = monthlyProfit >= 0 ? '#059669' : '#dc2626';
+    profitEl.style.color = monthlyProfit >= 0 ? 'var(--forest)' : 'var(--danger)';
     if (res.bepRevenue != null && res.bepRevenue > 0 && unitPrice > 0) {
       var bepCount = Math.ceil(res.bepRevenue / unitPrice);
       bepEl.textContent = calc.formatNumber(bepCount) + '건 (일 ' + calc.formatNumber(Math.ceil(bepCount / 30)) + '건)';
@@ -292,17 +292,17 @@
     cards.forEach(function (c) {
       var a = document.createElement('a');
       a.href = c.url;
-      a.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC;text-decoration:none;color:#0F172A;min-height:46px;';
+      a.className = 'next-calc-card';
       var left = document.createElement('div');
       var t = document.createElement('div');
       t.textContent = c.title;
-      t.style.cssText = 'font-size:14px;font-weight:700;color:#1B64DA;';
+      t.className = 'nc-title';
       var d = document.createElement('div');
       d.textContent = c.desc;
-      d.style.cssText = 'font-size:12px;color:#475569;margin-top:2px;line-height:1.4;word-break:keep-all;';
+      d.className = 'nc-desc';
       var arr = document.createElement('span');
       arr.textContent = '→';
-      arr.style.cssText = 'font-size:15px;font-weight:700;color:#1B64DA;flex-shrink:0;';
+      arr.className = 'nc-arr';
       left.appendChild(t);
       left.appendChild(d);
       a.appendChild(left);
@@ -363,9 +363,9 @@
       copyText(summary, function () {
         if (resetTimer) clearTimeout(resetTimer);
         btn.textContent = '복사됨 ✓';
-        btn.style.background = '#ecfdf5';
-        btn.style.borderColor = '#10b981';
-        btn.style.color = '#065f46';
+        btn.style.background = '#EDF1EC';
+        btn.style.borderColor = '#16382C';
+        btn.style.color = '#0F2A20';
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'share_copy_click', { site: siteName });
         }
