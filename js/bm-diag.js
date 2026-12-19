@@ -143,6 +143,7 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
     '.bm-btn-sm{font-size:13.5px;min-height:40px;padding:8px 12px;width:auto;}',
     '.bm-bar{position:fixed;left:0;right:0;bottom:0;z-index:9998;display:flex;align-items:center;gap:10px;padding:10px 12px 12px;background:#F8F7F4;border-top:1px solid #111111;box-shadow:0 -6px 20px rgba(17,17,17,.12);transform:translateY(110%);transition:transform .28s ease;}',
     '.bm-bar.is-open{transform:translateY(0);}',
+    '@media (max-width:899px){body.bm-bar-open{padding-bottom:152px !important;}}',
     '.bm-bar .bm-bar-txt{flex:1;min-width:0;line-height:1.3;}',
     '.bm-bar .bm-bar-txt strong{display:block;font-size:13px;color:#111111;}',
     '.bm-bar .bm-bar-txt span{display:block;font-size:11px;color:#6B685E;}',
@@ -249,7 +250,7 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
       '        <input type="text" name="botcheck" class="bm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '        <div class="bm-field">' +
       '          <label for="bm-q1">가게 이름과 동네를 알려주세요<span class="bm-req">*</span></label>' +
-      '          <input class="bm-input" type="text" id="bm-q1" name="q1" placeholder="예) 불당흑염소 / 천안 불당동" autocomplete="off" required>' +
+      '          <input class="bm-input" type="text" id="bm-q1" name="q1" placeholder="예) OO식당 / 서울 강남구" autocomplete="off" required>' +
       '        </div>' +
       '        <div class="bm-field">' +
       '          <span class="bm-label">지금 가장 답답한 것 하나만 골라주세요<span class="bm-req">*</span></span>' +
@@ -424,11 +425,13 @@ window.BM_DIAG_CONFIG = window.BM_DIAG_CONFIG || {
     }
     bar.style.bottom = off + 'px';
     bar.hidden = false;
+    document.body.classList.add('bm-bar-open');
     requestAnimationFrame(function () { bar.classList.add('is-open'); });
     track('diag_bar_view', { trigger: reason });
   }
   function hideBar(remember) {
     if (!bar) return;
+    document.body.classList.remove('bm-bar-open');
     bar.classList.remove('is-open');
     setTimeout(function () { bar.hidden = true; }, 260);
     if (remember) lsSet(STORE_BAR, String(now() + SEVEN_DAYS));

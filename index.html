@@ -27,10 +27,12 @@
   <meta name="twitter:image" content="https://rent.bossmargin.kr/og-image.png">
   <meta property="og:locale" content="ko_KR">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2316382C'/%3E%3Cpath fill='%23F8F7F4' d='M14 26V14h12v4h-8v8zm36-12v12h-4v-8h-8v-4zM50 38v12H38v-4h8v-8zM26 50H14V38h4v8h8z'/%3E%3Crect x='22' y='22' width='20' height='20' fill='%23F8F7F4'/%3E%3Crect x='28' y='28' width='8' height='8' fill='%2316382C'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261219g">
+  <link rel="icon" href="/favicon.ico?v=20261219g" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261219g">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css">
-  <link rel="stylesheet" href="css/v2.css?v=20261219">
+  <link rel="stylesheet" href="css/v2.css?v=20261219g">
 
   <script type="application/ld+json">
 {
@@ -128,27 +130,35 @@
       <span class="head-basis">2027년 기준</span>
       <a class="btn btn-primary btn-sm head-cta" href="https://bossmargin.kr/#request">무료 플레이스 진단 <span aria-hidden="true">→</span></a>
     </div>
-    <nav class="hub-bar" aria-label="보스마진 목차">
-      <div class="container hub-in">
-      <a class="hub-link" href="https://bossmargin.kr/" aria-label="플레이스 관리(홈)"><span class="hub-no">00</span>플레이스 관리<span class="hub-sub">홈</span></a>
-      <a class="hub-link" href="https://alba.bossmargin.kr/"><span class="hub-no">02</span>알바 인건비 진단</a>
-      <a class="hub-link" href="https://loan.bossmargin.kr/"><span class="hub-no">03</span>대출 이자 진단</a>
-      <a class="hub-link is-active" href="https://rent.bossmargin.kr/" aria-current="page"><span class="hub-no">04</span>임대료·손익 진단</a>
-      <a class="hub-link" href="https://vat.bossmargin.kr/"><span class="hub-no">05</span>부가세 진단</a>
+    <nav class="flow-tabs" aria-label="보스마진 상단 공통 메뉴">
+      <div class="container flow-tabs-in">
+        <a class="flow-tab" href="https://bossmargin.kr/">플레이스 관리</a>
+        <a class="flow-tab" href="https://bossmargin.kr/#case">사례·후기</a>
+        <a class="flow-tab" href="https://bossmargin.kr/#pricing">요금·절차</a>
+        <a class="flow-tab is-active" href="https://bossmargin.kr/tools/" aria-current="page">경영진단</a>
       </div>
     </nav>
   </header>
+  <nav class="tool-switch" aria-label="경영진단 진단기 4종">
+    <div class="container tool-switch-in">
+      <span class="tool-switch-label">진단기</span>
+      <a class="tool-chip" href="https://alba.bossmargin.kr/">알바 인건비</a>
+      <a class="tool-chip" href="https://loan.bossmargin.kr/">대출 이자</a>
+      <a class="tool-chip is-active" href="https://rent.bossmargin.kr/" aria-current="page">임대료·손익</a>
+      <a class="tool-chip" href="https://vat.bossmargin.kr/">부가세</a>
+    </div>
+  </nav>
   <script>
     (function () {
-      function revealHub() {
-        var box = document.querySelector('.hub-in');
-        var act = box && box.querySelector('.hub-link.is-active');
+      function revealToolSwitch() {
+        var box = document.querySelector('.tool-switch-in');
+        var act = box && box.querySelector('.tool-chip.is-active');
         if (!box || !act) return;
         var br = box.getBoundingClientRect(), ar = act.getBoundingClientRect();
         if (ar.left < br.left || ar.right > br.right) box.scrollLeft += (ar.left - br.left) - 12;
       }
-      revealHub();
-      window.addEventListener('load', revealHub);
+      revealToolSwitch();
+      window.addEventListener('load', revealToolSwitch);
     })();
   </script>
 
@@ -569,7 +579,7 @@
           </p>
 
           <div class="guide-cta">
-            <p>임대료·인건비를 반영한 진짜 순수익이 궁금하다면</p>
+            <p>가게가 네이버 검색에서 손님에게 어떻게 보이는지 점검해 보세요</p>
             <a href="https://bossmargin.kr/">보스마진 플레이스 관리(홈)에서 무료 플레이스 진단 신청하기 →</a>
           </div>
         </div>

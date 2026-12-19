@@ -276,15 +276,15 @@
 
     var cards = [
       {
-        title: '소상공인 대출 이자 계산기',
+        title: '대출 이자 진단기',
         desc: highRent
           ? industry + ' 임대료율 12% 이상 — 보증금·권리금 대출 이자부터 점검'
           : '보증금·권리금 자금 대출 시 월 원리금 상환액 계산하기',
         url: 'https://loan.bossmargin.kr/'
       },
       {
-        title: '사장님 진짜 순수익 계산기',
-        desc: industry + ' 월세·배달수수료·인건비·세금 다 뺀 진짜 순수익 확인',
+        title: '플레이스 무료 진단 · 관리',
+        desc: industry + ' 네이버 플레이스 빈칸 여섯 항목 무료 진단 · 먼저 고칠 것 3가지',
         url: 'https://bossmargin.kr/'
       }
     ];

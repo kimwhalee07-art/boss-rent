@@ -1,0 +1,131 @@
+/* ============================================================
+   보스마진 — 레거시 문서·가이드 페이지 에디토리얼 정리 (2026-12-19)
+   · Paper #F8F7F4 / Ink #111111 / Forest #16382C / Hairline #E2DFD7
+   · border-radius: 0 — 둥근 요소 없음
+   ============================================================ */
+*,*::before,*::after{border-radius:0 !important;}
+body{background:#F8F7F4;color:#111111;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;}
+a{color:#16382C;}
+
+/* ---------- v2 header + top common tabs ---------- */
+.site-head{position:sticky;top:0;z-index:100;background:#F8F7F4;border-bottom:1px solid #E2DFD7;}
+.head-in{position:relative;display:flex;align-items:center;gap:14px;height:64px;}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#111111;flex:none;}
+.logo-mark{display:block;width:30px;height:30px;color:#16382C;flex:none;}
+.logo-text{display:flex;flex-direction:column;line-height:1.1;}
+.logo-text strong{font-size:18px;font-weight:800;letter-spacing:-.02em;color:#111111;}
+.logo-text small{margin-top:4px;font-size:10.5px;font-weight:600;letter-spacing:.03em;color:#6B685E;}
+.head-basis{margin-left:auto;border:1px solid #C8C3B6;padding:4px 9px;font-size:12px;font-weight:700;letter-spacing:.02em;color:#6B685E;white-space:nowrap;}
+.head-cta{flex:none;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:1px solid #111111;background:transparent;color:#111111;font-family:inherit;font-size:15.5px;font-weight:700;line-height:1.2;letter-spacing:-.015em;text-decoration:none;white-space:nowrap;cursor:pointer;}
+.btn-primary{background:#16382C;border-color:#16382C;color:#fff;}
+.btn-primary:hover{background:#0F2A20;border-color:#0F2A20;}
+.btn-sm{min-height:40px;padding:0 14px;font-size:13.5px;}
+.flow-tabs{background:#FFFFFF;border-top:1px solid #E2DFD7;}
+.flow-tabs-in{display:flex;align-items:stretch;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;}
+.flow-tabs-in::-webkit-scrollbar{display:none;}
+.flow-tab{position:relative;flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 10px;border-bottom:3px solid transparent;font-size:14.5px;font-weight:700;letter-spacing:-.01em;color:#6B685E;text-decoration:none;white-space:nowrap;}
+.flow-tab + .flow-tab{border-left:1px solid #E2DFD7;}
+.flow-tab:hover{color:#111111;background:#F8F7F4;}
+.flow-tab.is-active,.flow-tab[aria-current="page"]{color:#111111;border-bottom-color:#16382C;font-weight:800;}
+.flow-tab.is-active:hover,.flow-tab[aria-current="page"]:hover{background:#FFFFFF;color:#111111;}
+@media (max-width:960px){
+  .head-in{height:56px;gap:10px;}
+  .logo-mark{width:27px;height:27px;}
+  .logo-text strong{font-size:16.5px;}
+  .logo-text small{font-size:9.5px;}
+  .head-basis{display:none;}
+  .head-cta{margin-left:auto;min-height:38px;padding:0 11px;font-size:12.5px;}
+}
+@media (max-width:560px){
+}
+
+/* ---------- doc family (about/privacy/terms/contact/guide) ---------- */
+.doc-main{max-width:920px;margin:0 auto;padding:36px 32px 72px;}
+.doc-card{background:#FFFFFF;border:1px solid #E2DFD7;box-shadow:none;padding:40px 36px;}
+.doc-eyebrow{color:#16382C;letter-spacing:.14em;}
+.doc-title{color:#111111;letter-spacing:-.02em;}
+.doc-meta{color:#6B685E;}
+.doc-body{color:#33332E;font-size:16px;line-height:1.8;}
+.doc-body h2{color:#111111;border-top:1px solid #E2DFD7;}
+.doc-body h3{color:#111111;}
+.doc-body a{color:#16382C;text-decoration:underline;text-underline-offset:3px;}
+.doc-body ul{list-style:disc;padding-left:1.25em;}
+.doc-body ol{list-style:decimal;padding-left:1.4em;}
+.doc-note{background:#EDF1EC;border-left:3px solid #16382C;color:#33332E;}
+.doc-table th{background:#F8F7F4;color:#111111;border-color:#E2DFD7;}
+.doc-table td{border-color:#E2DFD7;}
+.doc-table caption{color:#6B685E;}
+.doc-btn{background:#16382C;border:1px solid #16382C;color:#fff;text-decoration:none;}
+.doc-btn:hover{background:#0F2A20;}
+.doc-btn-ghost{background:#FFFFFF;color:#16382C;border-color:#16382C;}
+.doc-btn-ghost:hover{background:#F8F7F4;}
+.guide-cta{background:#EDF1EC;border:1px solid #16382C;}
+.guide-cta p{color:#16382C;}
+.guide-cta a{color:#16382C;}
+.cross-link-card{background:#EDF1EC;border-color:#16382C;color:#33332E;}
+.cross-link-card a{color:#16382C;}
+.guide-body h3{border-left-color:#16382C;color:#111111;}
+.guide-section{background:#FFFFFF;border-color:#E2DFD7;box-shadow:none;}
+.header-link-pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #16382C;background:#16382C;color:#fff;font-size:14px;font-weight:700;text-decoration:none;}
+
+/* ---------- vat subpage family ---------- */
+.subpage-wrap{max-width:920px;margin:0 auto;padding:36px 32px 72px;}
+.card{background:#FFFFFF;border:1px solid #E2DFD7;}
+.subpage-card{padding:40px 36px;}
+.subpage-card h1{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:#111111;margin:0 0 14px;}
+.subpage-card h2{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:#111111;margin:34px 0 10px;padding-top:8px;border-top:1px solid #E2DFD7;}
+.subpage-card h3{font-size:17px;font-weight:800;color:#111111;margin:22px 0 8px;}
+.subpage-card p{margin:0 0 12px;font-size:16px;line-height:1.8;color:#33332E;}
+.subpage-card a{color:#16382C;text-decoration:underline;text-underline-offset:3px;}
+.subpage-card ul,.subpage-card ol{margin:0 0 14px;padding-left:1.3em;}
+.subpage-card ul{list-style:disc;}
+.subpage-card ol{list-style:decimal;}
+.subpage-card li{margin:0 0 6px;font-size:16px;line-height:1.8;color:#33332E;}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;color:#16382C;text-transform:uppercase;margin:0 0 10px;}
+.subpage-lead{font-size:17px;line-height:1.75;color:#33332E;margin:0 0 20px;}
+.subpage-date{font-size:13px;color:#6B685E;margin:0 0 18px;}
+.subpage-list{margin:0 0 16px;padding-left:1.3em;list-style:disc;}
+.subpage-list li{margin:0 0 7px;font-size:16px;line-height:1.8;}
+.subpage-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+.btn-primary,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;font-size:14.5px;font-weight:700;text-decoration:none;border:1px solid #16382C;}
+.btn-primary{background:#16382C;color:#fff;}
+.btn-primary:hover{background:#0F2A20;}
+.btn-secondary{background:#FFFFFF;color:#16382C;}
+.rate-table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:14px;}
+.rate-table th,.rate-table td{border:1px solid #E2DFD7;padding:9px 10px;text-align:left;vertical-align:top;}
+.rate-table th{background:#F8F7F4;font-weight:700;color:#111111;}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.guide-list{margin:16px 0 0;padding:0;list-style:none;}
+.guide-list li{margin:0 0 8px;}
+.contact-box{display:grid;gap:10px;border:1px solid #E2DFD7;background:#F8F7F4;padding:18px;margin:16px 0;}
+.contact-item{display:flex;gap:12px;font-size:15px;align-items:flex-start;}
+.contact-label{flex:0 0 88px;font-weight:700;color:#6B685E;}
+.contact-value,.contact-email{color:#111111;}
+
+/* ---------- footer (shared) ---------- */
+.site-footer{background:#16382C;color:rgba(248,247,244,.8);padding:44px 0 32px;margin-top:40px;}
+.footer-inner{text-align:center;}
+.footer-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:0 0 12px;}
+.footer-nav a{color:rgba(248,247,244,.86);font-size:13.5px;font-weight:600;text-decoration:none;}
+.footer-nav a:hover{color:#fff;text-decoration:underline;}
+.footer-nav-sep{color:rgba(248,247,244,.4);}
+.footer-disclaimer{font-size:12.5px;line-height:1.7;color:rgba(248,247,244,.7);margin:0 0 10px;}
+.footer-copy{font-size:12.5px;color:rgba(248,247,244,.6);margin:0;}
+.site-footer .footer-top{display:grid;grid-template-columns:1.3fr 2fr;gap:24px;text-align:left;}
+.footer-brand strong{display:block;font-size:16px;font-weight:800;color:#fff;}
+.footer-brand p{font-size:12.5px;color:rgba(248,247,244,.65);margin:4px 0 0;}
+.footer-links-group{display:flex;gap:32px;flex-wrap:wrap;}
+.footer-col{display:flex;flex-direction:column;gap:6px;}
+.footer-col-title{font-size:11px;font-weight:800;letter-spacing:.1em;color:rgba(248,247,244,.55);margin-bottom:4px;}
+.footer-col a{color:rgba(248,247,244,.86);font-size:13px;text-decoration:none;}
+.footer-col a:hover{color:#fff;text-decoration:underline;}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:26px;padding-top:16px;border-top:1px solid rgba(248,247,244,.2);font-size:12px;color:rgba(248,247,244,.6);text-align:left;}
+
+@media (max-width:640px){
+  .doc-main,.subpage-wrap{padding:24px 16px 56px;}
+  .doc-card,.subpage-card{padding:24px 18px;}
+  .subpage-card h1{font-size:23px;}
+  .subpage-card h2{font-size:18px;}
+  .site-footer .footer-top{grid-template-columns:1fr;}
+}
