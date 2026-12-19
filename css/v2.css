@@ -154,7 +154,7 @@ table{border-collapse:collapse;}
   transition:color .15s ease,border-color .15s ease,background-color .15s ease;
   -webkit-tap-highlight-color:transparent;
 }
-.flow-tab + .flow-tab{border-left:1px solid var(--line);}
+.flow-tab + .flow-tab{border-left:1px solid transparent;}
 .flow-tab:hover{color:var(--ink);background:var(--paper);}
 .flow-tab.is-active,.flow-tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--forest);}
 
