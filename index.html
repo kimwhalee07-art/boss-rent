@@ -138,6 +138,19 @@
       </div>
     </nav>
   </header>
+  <script>
+    (function () {
+      function revealHub() {
+        var box = document.querySelector('.hub-in');
+        var act = box && box.querySelector('.hub-link.is-active');
+        if (!box || !act) return;
+        var br = box.getBoundingClientRect(), ar = act.getBoundingClientRect();
+        if (ar.left < br.left || ar.right > br.right) box.scrollLeft += (ar.left - br.left) - 12;
+      }
+      revealHub();
+      window.addEventListener('load', revealHub);
+    })();
+  </script>
 
   <main id="main-content">
 
